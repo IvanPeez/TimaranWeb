@@ -2,6 +2,7 @@ import React, { useEffect } from "react";
 import { Check, Droplets, Plus, ShieldCheck, Truck, X } from "lucide-react";
 import { FaWhatsapp } from "react-icons/fa";
 import { AccionesImagen } from "./AccionesImagen";
+import { DocumentosTecnicos } from "./DocumentosTecnicos";
 import {
   DISCLAIMER,
   PRESENTACIONES,
@@ -144,6 +145,8 @@ export function PerfumeModal({ perfume, onClose, isSelected, onToggleSelect }) {
                 asesor te arma la cotización a tu medida.
               </p>
             </div>
+
+            <DocumentosTecnicos perfume={perfume} />
 
             {/* Beneficios */}
             <ul className="grid gap-2 border-t border-white/[0.07] pt-5">
