@@ -1,9 +1,9 @@
-Reporte de documentación — 2026-11-27
+Reporte de documentación — 2026-12-01
 Origen: C:\Users\LENOVO\OneDrive - Distribuciones Timaran\Documentacion Esencias Timaran
 
-Carpetas leídas: 676
-Emparejadas con un producto: 653
-Documentos a publicar: 1681
+Carpetas leídas: 678
+Emparejadas con un producto: 655
+Documentos a publicar: 1933
 
 ## Carpetas sin producto en el catálogo (22)
 - Paquete 1/MODERN BOUQUET DM (2171)   ¿quizá? MODERN BOUQUETE (id 624, Mujer)
@@ -31,8 +31,8 @@ Documentos a publicar: 1681
 
 ## Carpetas con varios productos posibles (0)
 
-## Dos carpetas para el mismo producto (1)
-- Paquete 3/CASPER NEOPET (2557) y Paquete 1/CASPER DM (401) → id 113
+## Dos carpetas para el mismo producto — resueltas por género (1)
+- Paquete 3/CASPER NEOPET (2557) se ignora; se usa Paquete 1/CASPER DM (401) → id 113
 
 ## Emparejadas con género distinto al del catálogo — revisar (6)
 - Paquete 2/COCO UNISEX (561) → COCO (id 717, Mujer)
@@ -44,7 +44,7 @@ Documentos a publicar: 1681
 
 ## Nombres de carpeta o archivo no reconocidos (0)
 
-## Esencias (Diseñador/Nicho) sin documentación (235)
+## Esencias (Diseñador/Nicho) sin documentación (233)
 - PIUG (id 2, Mujer)
 - CLOE (id 5, Mujer)
 - POWER FULL YOU (id 20, Mujer)
@@ -55,7 +55,6 @@ Documentos a publicar: 1681
 - OBELIA (id 55, Mujer)
 - MAGICAL GODINA (id 62, Mujer)
 - ULTRA-FEMNINE GODINA (id 64, Mujer)
-- MAGICAL GAME (id 69, Mujer)
 - FRUTTA & COCO (id 82, Mujer)
 - VITAMA (id 84, Mujer)
 - MAGDA (id 97, Mujer)
@@ -243,7 +242,6 @@ Documentos a publicar: 1681
 - MACAIRE (id 696, Unisex)
 - CORDIE (id 697, Unisex)
 - UNREAL JOURNEY (id 700, Unisex)
-- ENCHANTING GODDESS (id 701, Unisex)
 - DEEP OCEAN (id 703, Unisex)
 - ARYA (id 706, Unisex)
 - TABACO & VAINILLA (id 707, Unisex)

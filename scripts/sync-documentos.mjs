@@ -97,7 +97,16 @@ for (const c of carpetas) {
   if (candidatos.length === 0) { sinProducto.push(c); continue; }
   if (candidatos.length > 1) { ambiguas.push(`${c.ruta} → ids ${candidatos.map((p) => p.id).join(', ')}`); continue; }
   const p = candidatos[0];
-  if (asignados.has(p.id)) { duplicadas.push(`${c.ruta} y ${asignados.get(p.id).ruta} → id ${p.id}`); continue; }
+  if (asignados.has(p.id)) {
+    // Dos carpetas para un producto (p. ej. "CASPER DM" y "CASPER NEOPET"):
+    // gana la que tiene el género del producto, sin depender del orden de lectura.
+    const previa = asignados.get(p.id);
+    const gana = c.genero === p.gender && previa.genero !== p.gender ? c : previa;
+    const pierde = gana === c ? previa : c;
+    asignados.set(p.id, gana);
+    duplicadas.push(`${pierde.ruta} se ignora; se usa ${gana.ruta} → id ${p.id}`);
+    continue;
+  }
   asignados.set(p.id, c);
 }
 
@@ -129,7 +138,7 @@ const lineas = [
   `## Carpetas con varios productos posibles (${ambiguas.length})`,
   ...ambiguas.map((l) => `- ${l}`),
   '',
-  `## Dos carpetas para el mismo producto (${duplicadas.length})`,
+  `## Dos carpetas para el mismo producto — resueltas por género (${duplicadas.length})`,
   ...duplicadas.map((l) => `- ${l}`),
   '',
   ...(() => {
