@@ -44,6 +44,9 @@ const SUFIJOS = { HM: 'Hombre', MEN: 'Hombre', DM: 'Mujer', WOMAN: 'Mujer', UNIS
 // sin el código (como aparece en OneDrive) → id del producto.
 const EQUIVALENCIAS = {
   'NEALE HM': 430, // NEALE MAN
+  'EARTLY SOUL UNISEX': 669, // EARTHLY SOUL
+  'MADAGASCAR TRESURE UNISEX': 510, // MADAGASCAN TREASURE
+  'CANELA UNISEX': 714, // CANELA PICANTE (confirmado: es la misma esencia)
 };
 
 const normalizar = (s = '') =>
