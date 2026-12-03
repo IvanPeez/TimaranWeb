@@ -47,6 +47,9 @@ const EQUIVALENCIAS = {
   'EARTLY SOUL UNISEX': 669, // EARTHLY SOUL
   'MADAGASCAR TRESURE UNISEX': 510, // MADAGASCAN TREASURE
   'CANELA UNISEX': 714, // CANELA PICANTE (confirmado: es la misma esencia)
+  'PASSION FRUIT DM': 221, // MARACUYA (insp. V.S Passion Fruit)
+  'BHARARA ONIX HM': 515, // ONIX BRAVIU (insp. Bharara Onyx)
+  'VERSATIL BEAUTI UNISEX': 677, // BEAUTIFUL VERSATILITY
 };
 
 const normalizar = (s = '') =>
