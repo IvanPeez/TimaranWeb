@@ -1,11 +1,11 @@
-Reporte de documentación — 2026-12-01
+Reporte de documentación — 2026-12-03
 Origen: C:\Users\LENOVO\OneDrive - Distribuciones Timaran\Documentacion Esencias Timaran
 
-Carpetas leídas: 678
-Emparejadas con un producto: 655
-Documentos a publicar: 1933
+Carpetas leídas: 694
+Emparejadas con un producto: 668
+Documentos a publicar: 1957
 
-## Carpetas sin producto en el catálogo (22)
+## Carpetas sin producto en el catálogo (25)
 - Paquete 1/MODERN BOUQUET DM (2171)   ¿quizá? MODERN BOUQUETE (id 624, Mujer)
 - Paquete 1/PASSION FRUIT DM (620)
 - Paquete 1/VERSATIL BEAUTI UNISEX (716)
@@ -28,6 +28,9 @@ Documentos a publicar: 1933
 - Paquete 4/IRIDESCENT YOGUI UNISEX (1682)   ¿quizá? RIDESCENT YOGUI (id 146, Unisex)
 - Paquete 4/IRRESISTIBLE PISTACHIO UNISEX (2773)
 - Paquete 4/UNIQUE LUXURY (2827)
+- Paquete 5/BRIGHT FLOWERS DM (2685)
+- Paquete 5/GOURMET DELIGTH UNISEX (2686)
+- Paquete 5/PLUM PARADISE DM (2684)
 
 ## Carpetas con varios productos posibles (0)
 
@@ -44,12 +47,11 @@ Documentos a publicar: 1933
 
 ## Nombres de carpeta o archivo no reconocidos (0)
 
-## Esencias (Diseñador/Nicho) sin documentación (233)
+## Esencias (Diseñador/Nicho) sin documentación (220)
 - PIUG (id 2, Mujer)
 - CLOE (id 5, Mujer)
 - POWER FULL YOU (id 20, Mujer)
 - CAROLA CLUB (id 44, Mujer)
-- OZANA (id 48, Mujer)
 - WILDA (id 51, Mujer)
 - ENCHANTED MEMORIES (id 54, Mujer)
 - OBELIA (id 55, Mujer)
@@ -82,19 +84,16 @@ Documentos a publicar: 1933
 - MOONLITE (id 223, Mujer)
 - TWILIGHT KISSES (id 224, Mujer)
 - DESAMOR (id 225, Mujer)
-- TWISTED FRUITS (id 227, Mujer)
 - HALIBER (id 232, Mujer)
 - PURE LOVE (id 238, Mujer)
 - ATRAZIE (id 242, Mujer)
 - PIK WILD (id 247, Mujer)
 - GINNA (id 251, Mujer)
-- PURPLE (id 252, Mujer)
 - MARAN OIL (id 261, Unisex)
 - LOVERBOY (id 265, Hombre)
 - BULLMAN (id 279, Hombre)
 - GENESIS (id 282, Hombre)
 - NATURE CONNECTION (id 284, Hombre)
-- CHICO (id 301, Hombre)
 - VIVID NIGHT (id 302, Hombre)
 - EDEN BIRDS (id 310, Hombre)
 - SPORT ONE (id 340, Hombre)
@@ -106,13 +105,10 @@ Documentos a publicar: 1933
 - YELLOW POWER (id 396, Hombre)
 - BOLD VIBRATION (id 404, Hombre)
 - INVICTO INTENSO (id 425, Hombre)
-- NEALE MAN (id 430, Hombre)
 - GLORIOUS MILXMIL (id 433, Hombre)
-- JACOB (id 438, Hombre)
 - DELANO (id 442, Hombre)
 - CARBON ROSADO (id 451, Hombre)
 - RELOJ (id 457, Hombre)
-- MARVIL (id 472, Hombre)
 - JADDA MAN (id 476, Hombre)
 - CERRITA (id 485, Mujer)
 - URIGAOS (id 486, Unisex)
@@ -147,7 +143,6 @@ Documentos a publicar: 1933
 - SUEÑO DEL MANAGER (id 528, Mujer)
 - ICANDESCENT CONSTELLATION (id 530, Unisex)
 - LEXINE (id 533, Mujer)
-- SEASONS (id 534, Mujer)
 - CREDENCE (id 535, Hombre)
 - CREESANTAL (id 537, Unisex)
 - FEARLESS SPIRIT (id 539, Hombre)
@@ -176,7 +171,6 @@ Documentos a publicar: 1933
 - NARIZ (id 565, Mujer)
 - TANSUK (id 566, Unisex)
 - IANTHE (id 567, Unisex)
-- DAREA (id 568, Unisex)
 - DULCE (id 573, Unisex)
 - GEL (id 574, Unisex)
 - EROTICA (id 575, Unisex)
@@ -201,8 +195,6 @@ Documentos a publicar: 1933
 - ORO ALQUILADO (id 615, Unisex)
 - ORO PRIVADO (id 617, Hombre)
 - MODERN BOUQUETE (id 624, Mujer)
-- MATHENA (id 625, Unisex)
-- DISTIMAR PLV2 (id 629, Unisex)
 - PEZ (id 632, Unisex)
 - ALAMBRA LINA (id 636, Mujer)
 - NOMBRE L (id 637, Unisex)
@@ -215,7 +207,6 @@ Documentos a publicar: 1933
 - LYCORIS (id 649, Unisex)
 - ALPINE LUXE (id 650, Mujer)
 - ALPINE EXPEDITION (id 651, Hombre)
-- FALINE (id 655, Mujer)
 - MUSKUS (id 658, Unisex)
 - IBRINGLY (id 660, Unisex)
 - SENSUAL SILLAGE (id 662, Unisex)
@@ -237,7 +228,6 @@ Documentos a publicar: 1933
 - MAJESTIC MILXMIL (id 683, Hombre)
 - HERSHEL (id 690, Unisex)
 - TODO POR EL (id 692, Hombre)
-- LINI MAN (id 694, Hombre)
 - HADAS DEL REY (id 695, Unisex)
 - MACAIRE (id 696, Unisex)
 - CORDIE (id 697, Unisex)

@@ -40,6 +40,12 @@ const TIPOS = {
 // WOMAN") pueden ser parte del nombre, así que primero se prueba sin quitarlo.
 const SUFIJOS = { HM: 'Hombre', MEN: 'Hombre', DM: 'Mujer', WOMAN: 'Mujer', UNISEX: 'Unisex', HD: null, NEOPET: null, FINAL: null };
 
+// Carpetas cuyo nombre no coincide con el del catálogo: nombre de la carpeta
+// sin el código (como aparece en OneDrive) → id del producto.
+const EQUIVALENCIAS = {
+  'NEALE HM': 430, // NEALE MAN
+};
+
 const normalizar = (s = '') =>
   s.normalize('NFD').replace(/[̀-ͯ]/g, '').toUpperCase().replace(/\s+/g, ' ').trim();
 // Clave de comparación: solo letras y números ("SILVER Y&C." = "SILVER Y&C").
@@ -89,7 +95,10 @@ const sinProducto = [];
 const ambiguas = [];
 const duplicadas = [];
 for (const c of carpetas) {
-  let candidatos = porNombre.get(clave(c.completo)) || porNombre.get(clave(c.nombre)) || [];
+  const equivalente = Object.entries(EQUIVALENCIAS).find(([n]) => clave(n) === clave(c.completo));
+  let candidatos = equivalente
+    ? perfumes.filter((p) => p.id === equivalente[1])
+    : porNombre.get(clave(c.completo)) || porNombre.get(clave(c.nombre)) || [];
   if (candidatos.length > 1 && c.genero) {
     const mismoGenero = candidatos.filter((p) => p.gender === c.genero);
     if (mismoGenero.length) candidatos = mismoGenero;
