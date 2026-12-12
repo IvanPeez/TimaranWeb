@@ -8,10 +8,11 @@ const CatalogoEsenciasPdf = lazy(() => import("../pages/CatalogoEsenciasPdf/Cata
 
 // "Novedades" no es una vista de la app: es una página aparte servida desde public/novedades.
 // Si se llega a /novedades por el router (o por el 404.html de GitHub Pages), se carga esa página.
-function IrANovedades() {
+// Lo mismo con "Ecosistema" (public/ecosistema).
+function IrAPagina({ carpeta }) {
   useEffect(() => {
-    window.location.replace(`${import.meta.env.BASE_URL}novedades/`);
-  }, []);
+    window.location.replace(`${import.meta.env.BASE_URL}${carpeta}/`);
+  }, [carpeta]);
   return null;
 }
 
@@ -23,7 +24,8 @@ function App() {
         <Route path="/esencias" element={<CatalogoEsenciasView />} />
         <Route path="/envases" element={<CatalogoEnvasesView />} />
         <Route path="/esencias/pdf" element={<CatalogoEsenciasPdf />} />
-        <Route path="/novedades" element={<IrANovedades />} />
+        <Route path="/novedades" element={<IrAPagina carpeta="novedades" />} />
+        <Route path="/ecosistema" element={<IrAPagina carpeta="ecosistema" />} />
 
         {/* Rutas antiguas: se mantienen redirigiendo para no romper enlaces ya compartidos */}
         <Route path="/catalogo/esencias/pdf" element={<Navigate to="/esencias/pdf" replace />} />

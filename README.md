@@ -74,6 +74,25 @@ acabar en `/`: Pages añade la barra solo, en Vercel lo hace la redirección de
 `vercel.json`, y la ruta `/novedades` del router lleva a la página si se llega
 por la app. `/novedades/_astro/` (con hash en el nombre) se cachea para siempre.
 
+## Ecosistema (`/ecosistema/`)
+
+Landing de las seis líneas de hogar, textil, mascotas y cuidado corporal,
+enlazada desde la barra ("Ecosistema"). Funciona igual que Novedades: es el
+build del repositorio
+[ecosistema-esencial](https://github.com/IvanPeez/ecosistema-esencial) (Astro),
+copiado en `public/ecosistema/`.
+
+**No editar `public/ecosistema/` a mano.** Los cambios se hacen en
+ecosistema-esencial y se exportan desde allí (por defecto el destino es
+`../WEBTIMARAN/TimaranWeb/public/ecosistema`):
+
+```bash
+cd "LANDING ECOSISTEMA ESENCIAL"
+npm run exportar
+```
+
+`/ecosistema/_astro/` se cachea para siempre; la URL debe acabar en `/`.
+
 ## Imágenes rápidas
 
 Las fotos de portada y las fotos disponibles del catálogo se sirven en WebP

@@ -4,6 +4,11 @@
       "source": "/novedades",
       "destination": "/novedades/",
       "permanent": false
+    },
+    {
+      "source": "/ecosistema",
+      "destination": "/ecosistema/",
+      "permanent": false
     }
   ],
   "rewrites": [
@@ -32,7 +37,16 @@
       ]
     },
     {
-      "source": "/((?!assets/|novedades/_astro/).*)",
+      "source": "/ecosistema/_astro/(.*)",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=31536000, immutable"
+        }
+      ]
+    },
+    {
+      "source": "/((?!assets/|novedades/_astro/|ecosistema/_astro/).*)",
       "headers": [
         {
           "key": "Cache-Control",

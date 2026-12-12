@@ -30,6 +30,9 @@ const PRODUCTOS = [
 // con un enlace normal, no con el router, y lleva la base del sitio (/ en Vercel, /TimaranWeb/ en
 // GitHub Pages). Acaba en "/" porque la página usa rutas relativas.
 const NOVEDADES = `${import.meta.env.BASE_URL}novedades/`;
+// "Ecosistema" igual: la landing de las líneas de hogar, textil, mascotas y cuidado corporal,
+// exportada desde el repositorio ecosistema-esencial a public/ecosistema.
+const ECOSISTEMA = `${import.meta.env.BASE_URL}ecosistema/`;
 
 const SECCIONES = [
   { to: "nosotros", label: "Nosotros" },
@@ -186,6 +189,15 @@ const Navbar = () => {
               </a>
             </li>
 
+            <li>
+              <a
+                href={ECOSISTEMA}
+                className="text-sm transition-colors hover:text-champagne"
+              >
+                Ecosistema
+              </a>
+            </li>
+
             {SECCIONES.map((seccion) => (
               <li key={seccion.to}>
                 <ScrollLink
@@ -324,6 +336,14 @@ const Navbar = () => {
                 className="block py-3 text-lg text-white"
               >
                 Novedades
+              </a>
+
+              <a
+                href={ECOSISTEMA}
+                onClick={closeAll}
+                className="block py-3 text-lg text-white"
+              >
+                Ecosistema
               </a>
 
               {SECCIONES.map((seccion) => (
