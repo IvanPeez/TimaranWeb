@@ -3,10 +3,8 @@ import { motion } from "framer-motion";
 import { Link } from "react-router-dom";
 import { Link as ScrollLink } from "react-scroll";
 import { ArrowRight, ChevronDown } from "lucide-react";
-import { FaWhatsapp } from "react-icons/fa";
 import HeroVid from "../../resources/vid/hero-optimized.mp4";
 import HeroPoster from "../../resources/optimized/hero-poster.webp";
-import { advisorMessage, whatsappLink } from "../../utils/contacto";
 
 const Hero = () => {
   const [cargarVideo, setCargarVideo] = useState(false);
@@ -114,16 +112,8 @@ const Hero = () => {
           >
             Insumos y envases
           </Link>
-
-          <a
-            href={whatsappLink(advisorMessage())}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="flex items-center justify-center gap-2 px-2 py-3 text-sm text-white/80 transition-colors hover:text-champagne"
-          >
-            <FaWhatsapp className="h-4 w-4" />
-            Hablar con un asesor
-          </a>
+          {/* Sin botón de WhatsApp aquí: la barra ya muestra "Cotizar" y en
+              móvil aparece el botón flotante. */}
         </motion.div>
       </div>
 

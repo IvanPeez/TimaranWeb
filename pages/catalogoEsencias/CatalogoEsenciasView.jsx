@@ -257,15 +257,8 @@ function CatalogoEsenciasView() {
                 Explorar catálogo
                 <ArrowRight className="h-4 w-4" />
               </button>
-              <a
-                href={whatsappLink(advisorMessage())}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="flex items-center justify-center gap-2 rounded-xl border border-white/20 px-7 py-3.5 text-sm font-medium uppercase tracking-[0.14em] text-white transition-colors duration-300 hover:border-champagne hover:text-champagne"
-              >
-                <FaWhatsapp className="h-4 w-4" />
-                Pedir asesoría
-              </a>
+              {/* El contacto general ya está en la barra ("Asesor") y en el
+                  cierre de la página: aquí solo se invita a explorar. */}
             </div>
 
             <dl className="mt-14 grid max-w-xl grid-cols-2 gap-x-6 gap-y-8 sm:grid-cols-3">
