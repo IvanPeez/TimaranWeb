@@ -56,6 +56,7 @@ function useFotoPrecargada(url, activo) {
  * portapapeles lista para pegar en el chat. "Descargar" siempre está: es la que
  * funciona en cualquier navegador.
  *
+ * `variante="compacta"` es una fila de enlaces de texto para la ficha sin scroll.
  * `variante="tarjeta"` deja un solo botón de ícono para no recargar la grilla:
  * el más directo que soporte el equipo.
  */
@@ -85,7 +86,7 @@ export function AccionesImagen({ perfume, url, variante = "modal" }) {
           return;
         }
         console.error("[catalogo] No se pudo preparar la imagen:", error);
-        setAviso("No se pudo");
+        setAviso("Error");
         setEstado("error");
       }
 
@@ -106,7 +107,7 @@ export function AccionesImagen({ perfume, url, variante = "modal" }) {
   );
 
   const copiar = useCallback(
-    () => ejecutar((blob) => copiarAlPortapapeles(url, blob), "¡Copiada!"),
+    () => ejecutar((blob) => copiarAlPortapapeles(url, blob), "Copiada"),
     [ejecutar, url]
   );
 
@@ -161,21 +162,57 @@ export function AccionesImagen({ perfume, url, variante = "modal" }) {
           event.stopPropagation();
           if (estado !== "trabajando") accion();
         }}
-        className={`flex h-9 w-9 items-center justify-center rounded-full border backdrop-blur-md transition-all duration-300 ${
-          estado === "hecho"
-            ? "border-champagne bg-champagne text-ink"
-            : estado === "error"
-              ? "border-red-400/60 bg-black/40 text-red-300"
-              : "border-white/25 bg-black/40 text-white hover:border-champagne hover:text-champagne"
-        }`}
+        className={`flex h-7 w-7 items-center justify-center rounded-lg border backdrop-blur-md transition-all duration-300 ${
+ estado === "hecho"
+ ? "border-champagne bg-champagne text-ink"
+ : estado === "error"
+ ? "border-red-400/60 bg-black/40 text-red-300"
+ : "border-white/15 bg-black/30 text-eco-fg/85 hover:border-champagne hover:text-champagne"
+ }`}
       >
-        <Actual className={`h-4 w-4 ${estado === "trabajando" ? "animate-spin" : ""}`} />
+        <Actual className={`h-3.5 w-3.5 ${estado === "trabajando" ? "animate-spin" : ""}`} />
       </span>
     );
   }
 
+  const trabajandoAhora = estado === "trabajando";
+
+  // Ficha sin scroll: una fila de enlaces de texto pequeños, sin título.
+  if (variante === "compacta") {
+    const enlace =
+      "flex items-center gap-1.5 text-xs text-eco-fg/70 transition-colors hover:text-eco-gold disabled:opacity-50";
+    const icono = (Base) => {
+      const Mostrar = Icono ?? Base;
+      return <Mostrar className={`h-3.5 w-3.5 ${trabajandoAhora ? "animate-spin" : ""}`} />;
+    };
+
+    return (
+      <div className="flex flex-wrap items-center gap-x-5 gap-y-1">
+        {conCompartir && (
+          <button type="button" onClick={compartir} disabled={trabajandoAhora} className={enlace}>
+            {icono(Share2)}
+            Compartir
+          </button>
+        )}
+        {conCopiar && (
+          <button type="button" onClick={copiar} disabled={trabajandoAhora} className={enlace}>
+            {icono(Copy)}
+            Copiar imagen
+          </button>
+        )}
+        <button type="button" onClick={descargar} disabled={trabajandoAhora} className={enlace}>
+          {icono(Download)}
+          Descargar
+        </button>
+        <span className="text-[11px] text-eco-muted" aria-live="polite">
+          {estado === "hecho" || estado === "error" ? aviso : ""}
+        </span>
+      </div>
+    );
+  }
+
   const boton =
-    "flex items-center justify-center gap-2 rounded-xl border px-4 py-2.5 text-xs font-medium uppercase tracking-[0.12em] transition-colors duration-300 disabled:opacity-60";
+    "flex items-center justify-center gap-2 border px-4 py-2.5 text-xs font-medium uppercase tracking-[0.12em] transition-colors duration-300 disabled:opacity-60";
   const normal = "border-white/15 text-white/75 hover:border-champagne hover:text-champagne";
   const resaltado =
     estado === "hecho"

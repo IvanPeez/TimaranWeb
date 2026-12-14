@@ -71,7 +71,7 @@ function avisoDe({ sincronizacion, actualizando, progreso }) {
 }
 
 const TONOS = {
-  trabajo: "border-white/10 text-white/70",
+  trabajo: "border-eco-line text-white/70",
   bien: "border-champagne/40 text-champagne",
   aviso: "border-amber-400/40 text-amber-200",
 };
@@ -107,7 +107,7 @@ export function AvisoSincronizacion({ sincronizacion, actualizando, progreso }) 
     <div className="pointer-events-none absolute inset-x-0 top-full z-30 flex justify-center px-3">
       <div
         role="status"
-        className={`mt-2 flex items-center gap-2 rounded-xl border bg-ink/95 px-3 py-2 text-xs shadow-lg backdrop-blur ${TONOS[aviso.tono]}`}
+        className={`mt-2 flex items-center gap-2 border bg-ink/95 px-3 py-2 text-xs shadow-lg backdrop-blur ${TONOS[aviso.tono]}`}
       >
         <Icono className={`h-3.5 w-3.5 shrink-0 ${aviso.gira ? "animate-spin" : ""}`} />
         <span>{aviso.texto}</span>

@@ -1,7 +1,7 @@
 import React from "react";
-import { motion } from "framer-motion";
 import { Link } from "react-router-dom";
-import { ArrowRight } from "lucide-react";
+import { ArrowUpRight } from "lucide-react";
+import { BlockHead, Reveal } from "../Eco/Eco";
 
 import esenciasImage from "../../resources/optimized/esencias.webp";
 import envasesImage from "../../resources/optimized/envases.webp";
@@ -9,13 +9,17 @@ import envasesImage from "../../resources/optimized/envases.webp";
 const PUERTAS = [
   {
     to: "/esencias",
+    num: "01",
     titulo: "Esencias",
+    categoria: "Catálogo de fragancias",
     texto: "Fragancias de autor para perfumes, cosmética y aromatización.",
     imagen: esenciasImage,
   },
   {
     to: "/envases",
+    num: "02",
     titulo: "Insumos",
+    categoria: "Envases y producción",
     texto: "Envases, alcohol, fijadores, válvulas y maquinaria de precisión.",
     imagen: envasesImage,
   },
@@ -24,66 +28,56 @@ const PUERTAS = [
 const CardsSection = () => {
   return (
     <section id="products" className="bg-ink">
-      {/* Intro */}
-      <div className="mx-auto max-w-6xl px-4 py-20 text-center sm:px-6">
-        <p className="text-[11px] uppercase tracking-[0.3em] text-champagne">
-          Nuestros productos
-        </p>
+      <div className="eco-container">
+        <div className="eco-block !border-t-0">
+          <BlockHead
+            num="01"
+            label="Nuestros productos"
+            title="Calidad y exclusividad garantizadas"
+          />
 
-        <motion.h2
-          initial={{ y: 30, opacity: 0 }}
-          whileInView={{ y: 0, opacity: 1 }}
-          viewport={{ once: true }}
-          transition={{ duration: 0.5, ease: "easeOut" }}
-          className="mx-auto mt-4 max-w-3xl font-titleAlt text-4xl italic tracking-tight text-white sm:text-6xl"
-        >
-          Calidad y exclusividad garantizadas
-        </motion.h2>
+          <div>
+            <Reveal as="p" className="eco-lead max-w-[34em] text-eco-fg/90">
+              Esencias premium, alcohol de alta pureza, bases y cremas, envases
+              elegantes y maquinaria de precisión. Todo lo que tu línea de
+              perfumería necesita, en un solo proveedor.
+            </Reveal>
 
-        <motion.p
-          initial={{ y: 30, opacity: 0 }}
-          whileInView={{ y: 0, opacity: 1 }}
-          viewport={{ once: true }}
-          transition={{ delay: 0.1, duration: 0.5, ease: "easeOut" }}
-          className="mx-auto mt-6 max-w-2xl text-sm leading-relaxed text-white/55 sm:text-base"
-        >
-          Esencias premium, alcohol de alta pureza, bases y cremas, envases
-          elegantes y maquinaria de precisión. Todo lo que tu línea de
-          perfumería necesita, en un solo proveedor.
-        </motion.p>
-      </div>
+            {/* Las dos puertas del catálogo, como las tarjetas de líneas de Ecosistema */}
+            <ul className="mt-16 grid gap-x-6 gap-y-14 sm:grid-cols-2">
+              {PUERTAS.map((puerta, index) => (
+                <Reveal as="li" key={puerta.to} delay={index * 0.12}>
+                  <Link to={puerta.to} className="eco-zoom group grid grid-cols-[auto_1fr] gap-x-4 gap-y-2">
+                    <div className="col-span-2 mb-3 aspect-[4/3] overflow-hidden bg-eco-bg2">
+                      <img
+                        src={puerta.imagen}
+                        alt={puerta.titulo}
+                        loading="lazy"
+                        decoding="async"
+                        className="h-full w-full object-cover"
+                      />
+                    </div>
 
-      {/* Las dos puertas del catálogo */}
-      <div className="grid w-full grid-cols-1 md:grid-cols-2">
-        {PUERTAS.map((puerta) => (
-          <Link
-            key={puerta.to}
-            to={puerta.to}
-            className="group relative block h-[26rem] overflow-hidden md:h-[38rem]"
-          >
-            <img
-              src={puerta.imagen}
-              alt={puerta.titulo}
-              loading="lazy"
-              decoding="async"
-              className="h-full w-full object-cover transition-transform duration-700 group-hover:scale-105"
-            />
-            <div className="absolute inset-0 bg-black/60 transition-colors duration-500 group-hover:bg-black/45" />
-
-            <div className="absolute inset-0 flex flex-col items-center justify-center p-6 text-center">
-              <h3 className="font-titleAlt text-4xl italic text-white md:text-5xl">
-                {puerta.titulo}
-              </h3>
-              <p className="mt-3 max-w-xs text-sm text-white/70">
-                {puerta.texto}
-              </p>
-              <span className="mt-7 flex items-center gap-2 border border-white/60 px-8 py-2.5 text-[11px] uppercase tracking-[0.2em] text-white transition-colors duration-300 group-hover:border-champagne group-hover:bg-champagne group-hover:text-ink">
-                Ver catálogo
-                <ArrowRight className="h-3.5 w-3.5" />
-              </span>
-            </div>
-          </Link>
-        ))}
+                    <span className="eco-meta row-span-2 pt-1 tabular-nums text-eco-gold">
+                      {puerta.num}
+                    </span>
+                    <span className="eco-h3 flex items-center justify-between gap-4 font-light text-eco-fg">
+                      {puerta.titulo}
+                      <ArrowUpRight
+                        className="h-5 w-5 flex-none text-eco-gold transition-transform duration-500 group-hover:-translate-y-0.5 group-hover:translate-x-0.5"
+                        aria-hidden="true"
+                      />
+                    </span>
+                    <span className="eco-meta text-eco-muted">{puerta.categoria}</span>
+                    <span className="col-start-2 mt-2 text-sm leading-relaxed text-eco-muted">
+                      {puerta.texto}
+                    </span>
+                  </Link>
+                </Reveal>
+              ))}
+            </ul>
+          </div>
+        </div>
       </div>
     </section>
   );

@@ -33,13 +33,13 @@ function Miniatura({ pageNumber, renderer, visible, activa, coincide, alto, onSe
       className="group flex shrink-0 flex-col items-center gap-1"
     >
       <span
-        className={`relative block overflow-hidden rounded-sm border bg-[#f4f1ec] transition-colors ${
-          activa
-            ? "border-champagne ring-1 ring-champagne"
-            : coincide
-              ? "border-champagne/50"
-              : "border-white/10 group-hover:border-white/35"
-        }`}
+        className={`relative block overflow-hidden border bg-[#f4f1ec] transition-colors ${
+ activa
+ ? "border-champagne ring-1 ring-champagne"
+ : coincide
+ ? "border-champagne/50"
+ : "border-eco-line group-hover:border-white/35"
+ }`}
         style={{ width: ANCHO_MINIATURA, height: alto }}
       >
         {/* Igual que en el libro: el número queda debajo y el canvas lo tapa
@@ -54,8 +54,8 @@ function Miniatura({ pageNumber, renderer, visible, activa, coincide, alto, onSe
       </span>
       <span
         className={`text-[10px] tabular-nums ${
-          activa ? "text-champagne" : "text-white/35"
-        }`}
+ activa ? "text-champagne" : "text-white/35"
+ }`}
       >
         {pageNumber}
       </span>
@@ -138,7 +138,7 @@ function ThumbnailStrip({ numPages, renderer, aspect, currentPage, matchPages, o
     // Panel flotante sobre el libro, no una fila más del layout: si ocupara
     // altura propia, el área del libro cambiaría de tamaño y StPageFlip tendría
     // que reconstruirse entero cada vez que se abre o se cierra la tira.
-    <div className="absolute inset-x-0 bottom-0 z-30 border-t border-white/[0.07] bg-ink-soft/95 backdrop-blur-xl">
+    <div className="absolute inset-x-0 bottom-0 z-30 border-t border-eco-line bg-eco-bg2/95 backdrop-blur-xl">
       <div className="flex items-center justify-between px-4 pt-2 sm:px-6">
         <span className="text-[11px] uppercase tracking-[0.2em] text-white/35">
           {matchPages.size > 0
@@ -149,7 +149,7 @@ function ThumbnailStrip({ numPages, renderer, aspect, currentPage, matchPages, o
           type="button"
           onClick={onClose}
           aria-label="Cerrar miniaturas"
-          className="rounded-lg p-1 text-white/40 transition-colors hover:bg-white/10 hover:text-white"
+          className="p-1 text-white/40 transition-colors hover:bg-white/10 hover:text-eco-fg"
         >
           <X className="h-4 w-4" />
         </button>

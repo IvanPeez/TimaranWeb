@@ -1,6 +1,7 @@
 import React, { useRef } from "react";
 import { motion, useScroll, useTransform } from "framer-motion";
 import SectionContent from "../SectionContent/SectionContent";
+import { BlockHead, Reveal } from "../Eco/Eco";
 
 import nosotrosImage from "../../resources/optimized/nosotros.webp";
 
@@ -14,57 +15,37 @@ const AboutUs = () => {
   const scale = useTransform(scrollYProgress, [0, 1], [1.25, 1]);
 
   return (
-    <SectionContent
-      ref={targetRef}
-      className="bg-ink px-4 py-20 sm:px-6 lg:py-28"
-    >
-      {/* Grid de 2 columnas sin anchos fijos: antes el texto medía 50rem
-          dentro de media columna y se montaba encima de la imagen. */}
-      <div className="mx-auto grid max-w-6xl grid-cols-1 items-center gap-10 text-start lg:grid-cols-2 lg:gap-16">
-        <div>
-          <motion.p
-            initial={{ y: 30, opacity: 0 }}
-            whileInView={{ y: 0, opacity: 1 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.5, ease: "easeOut" }}
-            className="text-[11px] uppercase tracking-[0.3em] text-champagne"
-          >
-            Sobre nosotros
-          </motion.p>
-
-          <motion.h2
-            initial={{ y: 30, opacity: 0 }}
-            whileInView={{ y: 0, opacity: 1 }}
-            viewport={{ once: true }}
-            transition={{ delay: 0.1, duration: 0.5, ease: "easeOut" }}
-            className="mt-4 font-titleAlt text-4xl italic tracking-tight text-white lg:text-6xl"
-          >
-            La excelencia no es una opción, es nuestra esencia
-          </motion.h2>
-
-          <motion.p
-            initial={{ y: 30, opacity: 0 }}
-            whileInView={{ y: 0, opacity: 1 }}
-            viewport={{ once: true }}
-            transition={{ delay: 0.2, duration: 0.5, ease: "easeOut" }}
-            className="mt-6 max-w-xl text-sm leading-relaxed text-white/55 lg:text-base"
-          >
-            Distribuimos insumos para perfumería fina desde Cali, Colombia.
-            Abastecemos a perfumerías de todo el país y llegamos también a
-            Chile, Ecuador, Venezuela, Puerto Rico y Costa Rica.
-          </motion.p>
-        </div>
-
-        {/* Imagen */}
-        <div className="relative mx-auto h-[320px] w-full overflow-hidden rounded-2xl lg:h-[480px]">
-          <motion.img
-            src={nosotrosImage}
-            alt="Perfumería"
-            loading="lazy"
-            decoding="async"
-            style={{ scale }}
-            className="absolute inset-0 h-full w-full object-cover"
+    <SectionContent ref={targetRef} className="bg-ink">
+      <div className="eco-container">
+        <div className="eco-block">
+          <BlockHead
+            num="05"
+            label="Sobre nosotros"
+            title="La excelencia no es una opción, es nuestra esencia"
           />
+
+          <div className="grid gap-10 lg:grid-cols-[1fr_1.1fr] lg:items-end">
+            <div>
+              <Reveal as="p" className="eco-lead text-eco-fg/90">
+                Distribuimos insumos para perfumería fina desde Cali, Colombia.
+              </Reveal>
+              <Reveal as="p" delay={0.08} className="eco-body mt-5 max-w-[34em] text-eco-muted">
+                Abastecemos a perfumerías de todo el país y llegamos también a
+                Chile, Ecuador, Venezuela, Puerto Rico y Costa Rica.
+              </Reveal>
+            </div>
+
+            <div className="relative aspect-[4/5] w-full overflow-hidden bg-eco-bg2 lg:aspect-[4/3]">
+              <motion.img
+                src={nosotrosImage}
+                alt="Perfumería"
+                loading="lazy"
+                decoding="async"
+                style={{ scale }}
+                className="absolute inset-0 h-full w-full object-cover"
+              />
+            </div>
+          </div>
         </div>
       </div>
     </SectionContent>

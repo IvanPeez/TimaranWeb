@@ -67,7 +67,7 @@ const Pagina = memo(function Pagina({
       {hits?.map((hit, index) => (
         <mark
           key={`${hit.x}-${hit.y}-${index}`}
-          className="pointer-events-none absolute rounded-[2px] bg-champagne/40 shadow-[0_0_0_1.5px_#D8BC8A]"
+          className="pointer-events-none absolute bg-champagne/40 shadow-[0_0_0_1.5px_#C9A961]"
           style={{
             left: `${hit.x * 100}%`,
             top: `${hit.y * 100}%`,

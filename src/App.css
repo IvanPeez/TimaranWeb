@@ -16,7 +16,350 @@
   /* Sin fondo propio el canvas queda blanco: destello al cargar y rebote
      blanco al hacer overscroll en un sitio completamente oscuro. */
   body {
-    @apply font-generalSans bg-ink text-white;
+    @apply font-clash bg-ink text-eco-fg antialiased;
+  }
+
+  ::selection {
+    background: var(--color-accent);
+    color: var(--color-bg);
+  }
+
+  :focus-visible {
+    outline: 1px solid var(--color-accent);
+    outline-offset: 0.25rem;
   }
 }
 
+/* Clash Grotesk: la misma tipografía de la landing de Ecosistema
+   (public/ecosistema), para que todo el sitio hable con una sola voz. */
+@font-face {
+  font-family: "Clash Grotesk";
+  src: url("../resources/fonts/ClashGrotesk-Extralight.woff2") format("woff2");
+  font-weight: 200;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Clash Grotesk";
+  src: url("../resources/fonts/ClashGrotesk-Light.woff2") format("woff2");
+  font-weight: 300;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Clash Grotesk";
+  src: url("../resources/fonts/ClashGrotesk-Regular.woff2") format("woff2");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Clash Grotesk";
+  src: url("../resources/fonts/ClashGrotesk-Medium.woff2") format("woff2");
+  font-weight: 500;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Clash Grotesk";
+  src: url("../resources/fonts/ClashGrotesk-Semibold.woff2") format("woff2");
+  font-weight: 600;
+  font-style: normal;
+  font-display: swap;
+}
+
+/* Tokens de Ecosistema Esencial (ver public/ecosistema/index.html). */
+:root {
+  --color-bg: #0a0a0a;
+  --color-bg-2: #141414;
+  --color-fg: #f2f0eb;
+  --color-muted: #8c8a85;
+  --color-line: #f2f0eb29;
+  --color-accent: #c9a961;
+  --color-accent-2: #e6d3a3;
+  --gradient-gold: linear-gradient(90deg, transparent, #c9a961 40%, #e6d3a3);
+  --veil: #0a0a0ab8;
+
+  --fs-hero: clamp(3.5rem, min(14vw, 24svh), 13rem);
+  --fs-h1: clamp(3rem, 11vw, 10rem);
+  --fs-h2: clamp(2rem, 6vw, 4.5rem);
+  --fs-h3: clamp(1.25rem, 2.6vw, 2rem);
+  --fs-body: clamp(1rem, 1.1vw, 1.125rem);
+  --fs-meta: 0.75rem;
+  --fs-num: clamp(4rem, 12vw, 9rem);
+
+  --tracking-hero: -0.04em;
+  --tracking-display: -0.03em;
+  --tracking-meta: 0.24em;
+
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --dur-fast: 0.2s;
+  --dur-base: 0.4s;
+  --dur-slow: 0.8s;
+  --press-scale: 0.97;
+  --grid-margin: 1.25rem;
+}
+
+@media (min-width: 40em) {
+  :root {
+    --grid-margin: 2rem;
+  }
+}
+
+@media (min-width: 64em) {
+  :root {
+    --grid-margin: 3rem;
+  }
+}
+
+/* Piezas del lenguaje visual de Ecosistema, reutilizables desde JSX. */
+@layer components {
+  /* Contenedor con los márgenes de la retícula de Ecosistema. */
+  .eco-container {
+    width: 100%;
+    max-width: 105rem;
+    margin-inline: auto;
+    padding-inline: var(--grid-margin);
+  }
+
+  /* Etiqueta en mayúsculas, espaciada: "01 — Productos", lemas, cifras. */
+  .eco-meta {
+    font-size: var(--fs-meta);
+    font-weight: 500;
+    letter-spacing: var(--tracking-meta);
+    text-transform: uppercase;
+    line-height: 1.5;
+  }
+
+  .eco-hero {
+    font-size: var(--fs-hero);
+    font-weight: 400;
+    letter-spacing: var(--tracking-hero);
+    line-height: 0.9;
+  }
+
+  .eco-h1 {
+    font-size: var(--fs-h1);
+    font-weight: 300;
+    letter-spacing: var(--tracking-display);
+    line-height: 0.9;
+    text-wrap: balance;
+  }
+
+  .eco-h2 {
+    font-size: var(--fs-h2);
+    font-weight: 300;
+    letter-spacing: var(--tracking-display);
+    line-height: 1;
+    text-wrap: balance;
+  }
+
+  .eco-h3 {
+    font-size: var(--fs-h3);
+    font-weight: 400;
+    letter-spacing: var(--tracking-display);
+    line-height: 1.1;
+  }
+
+  .eco-lead {
+    font-size: var(--fs-h3);
+    font-weight: 300;
+    line-height: 1.3;
+    text-wrap: pretty;
+  }
+
+  .eco-body {
+    font-size: var(--fs-body);
+    line-height: 1.5;
+    text-wrap: pretty;
+  }
+
+  /* Cifras grandes, finas y doradas. */
+  .eco-figure {
+    font-size: var(--fs-num);
+    font-weight: 200;
+    letter-spacing: var(--tracking-display);
+    font-variant-numeric: tabular-nums;
+    color: var(--color-accent);
+    line-height: 0.9;
+    white-space: nowrap;
+  }
+
+  .eco-gold-rule {
+    display: block;
+    height: 1px;
+    background: var(--gradient-gold);
+  }
+
+  /* Bloque de contenido: cabecera a la izquierda (4/12), cuerpo a la derecha. */
+  .eco-block {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    row-gap: 3rem;
+    padding-block: 6rem;
+    border-top: 1px solid var(--color-line);
+    text-align: left;
+  }
+
+  @media (min-width: 64em) {
+    .eco-block {
+      grid-template-columns: 4fr 8fr;
+      column-gap: 1.5rem;
+      padding-block: 8rem;
+    }
+  }
+
+  /* Botón de Ecosistema: recto, en mayúsculas, con relleno que sube al pasar. */
+  .eco-cta {
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.75rem;
+    min-height: 2.75rem;
+    padding-inline: 1.5rem;
+    font-size: var(--fs-meta);
+    font-weight: 500;
+    letter-spacing: var(--tracking-meta);
+    text-transform: uppercase;
+    color: var(--color-accent);
+    touch-action: manipulation;
+    -webkit-tap-highlight-color: transparent;
+    transition:
+      color var(--dur-fast) ease,
+      transform 0.16s var(--ease-out);
+  }
+
+  .eco-cta--lg {
+    min-height: 3.5rem;
+    padding-inline: 2rem;
+  }
+
+  .eco-cta--line {
+    border: 1px solid var(--color-accent);
+  }
+
+  .eco-cta--solid {
+    background: var(--color-accent);
+    color: var(--color-bg);
+  }
+
+  .eco-cta--text {
+    min-height: 2.75rem;
+    padding-inline: 0;
+  }
+
+  .eco-cta__fill {
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    background: var(--color-accent);
+    transform: translateY(101%);
+    transition: transform var(--dur-base) var(--ease-out);
+  }
+
+  .eco-cta--solid .eco-cta__fill {
+    background: var(--color-accent-2);
+  }
+
+  .eco-cta--text .eco-cta__fill {
+    display: none;
+  }
+
+  .eco-cta__arrow {
+    flex: none;
+    transition: transform var(--dur-base) var(--ease-out);
+  }
+
+  .eco-cta:active {
+    transform: scale(var(--press-scale));
+  }
+
+  .eco-cta:focus-visible .eco-cta__fill {
+    transform: translateY(0);
+  }
+
+  .eco-cta--line:focus-visible {
+    color: var(--color-bg);
+  }
+
+  @media (hover: hover) and (pointer: fine) {
+    .eco-cta:hover .eco-cta__fill {
+      transform: translateY(0);
+    }
+
+    .eco-cta--line:hover {
+      color: var(--color-bg);
+    }
+
+    .eco-cta--text:hover {
+      color: var(--color-accent-2);
+    }
+
+    .eco-cta:hover .eco-cta__arrow {
+      transform: translate(2px, -2px);
+    }
+  }
+
+  /* Textura de grano sobre toda la página, como en Ecosistema. */
+  .eco-grain {
+    position: fixed;
+    inset: 0;
+    z-index: 100;
+    pointer-events: none;
+    opacity: 0.08;
+    background-image: url("../resources/SVG/grain.svg");
+    background-size: 12.5rem;
+  }
+
+  /* Enlace con subrayado dorado que se dibuja al pasar. */
+  .eco-link {
+    position: relative;
+    padding-block: 0.25rem;
+    transition: color var(--dur-fast) ease;
+  }
+
+  .eco-link::after {
+    content: "";
+    position: absolute;
+    inset-inline: 0;
+    bottom: 0;
+    height: 1px;
+    background: var(--color-accent);
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform var(--dur-base) var(--ease-out);
+  }
+
+  .eco-link:hover,
+  .eco-link:focus-visible {
+    color: var(--color-fg);
+  }
+
+  .eco-link:hover::after,
+  .eco-link:focus-visible::after {
+    transform: scaleX(1);
+  }
+
+  /* Imagen que crece apenas al pasar por su tarjeta. */
+  .eco-zoom img {
+    transition: transform var(--dur-slow) var(--ease-out);
+  }
+
+  @media (hover: hover) and (pointer: fine) {
+    .eco-zoom:hover img {
+      transform: scale(1.03);
+    }
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .eco-cta__fill,
+  .eco-cta__arrow,
+  .eco-link::after,
+  .eco-zoom img {
+    transition: none;
+  }
+}

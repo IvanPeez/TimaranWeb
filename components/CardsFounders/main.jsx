@@ -26,11 +26,11 @@ const FUNDADORES = [
 
 const CardsFounders = () => {
     return (
-        <div className="grid w-full grid-cols-1 items-center bg-ink md:grid-cols-3">
+        <div className="grid w-full grid-cols-1 items-center gap-px bg-eco-line md:grid-cols-3">
             {FUNDADORES.map((fundador) => (
                 <div
                     key={fundador.nombre}
-                    className="group relative flex h-full flex-col items-center overflow-hidden text-center transition duration-300 md:opacity-70 md:grayscale md:hover:opacity-100 md:hover:grayscale-0"
+                    className="group relative flex h-full flex-col items-center overflow-hidden bg-ink text-center transition duration-700 md:opacity-70 md:grayscale md:hover:opacity-100 md:hover:grayscale-0"
                 >
                     <img
                         src={fundador.img}
@@ -43,9 +43,9 @@ const CardsFounders = () => {
                     {/* En móvil el texto va siempre visible: no hay hover en pantalla táctil */}
                     <div className="absolute inset-0 bg-gradient-to-b from-transparent to-ink transition duration-300">
                         <div className="flex h-full flex-col justify-end px-8 pb-8 text-left text-white opacity-100 transition-opacity duration-500 md:px-12 md:opacity-0 md:group-hover:opacity-100">
-                            <h4 className="font-titleAlt text-2xl italic">{fundador.nombre}</h4>
-                            <p className="text-sm text-champagne">{fundador.cargo}</p>
-                            <p className="mt-2 text-sm text-white/70">{fundador.bio}</p>
+                            <p className="eco-meta text-eco-gold">{fundador.cargo}</p>
+                            <h4 className="eco-h3 mt-2 font-light text-eco-fg">{fundador.nombre}</h4>
+                            <p className="mt-3 text-sm text-eco-fg/70">{fundador.bio}</p>
                         </div>
                     </div>
                 </div>

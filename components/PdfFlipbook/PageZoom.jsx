@@ -116,7 +116,7 @@ function PageZoom({ pageNumber, numPages, renderer, aspect, hits, onClose, onCha
 
   return (
     <div className="fixed inset-0 z-[70] flex flex-col bg-ink/95 backdrop-blur-sm">
-      <div className="flex h-14 shrink-0 items-center justify-between gap-3 border-b border-white/[0.07] px-4 sm:px-6">
+      <div className="flex h-14 shrink-0 items-center justify-between gap-3 border-b border-eco-line px-4 sm:px-6">
         <span className="text-sm tabular-nums text-white/60">
           Página <span className="text-champagne">{pageNumber}</span> de {numPages}
         </span>
@@ -127,7 +127,7 @@ function PageZoom({ pageNumber, numPages, renderer, aspect, hits, onClose, onCha
             onClick={() => cambiarZoom(-1)}
             disabled={zoom === NIVELES[0]}
             aria-label="Alejar"
-            className="rounded-lg p-2 text-white/60 transition-colors hover:bg-white/10 hover:text-white disabled:opacity-25 disabled:hover:bg-transparent"
+            className="p-2 text-white/60 transition-colors hover:bg-white/10 hover:text-eco-fg disabled:opacity-25 disabled:hover:bg-transparent"
           >
             <Minus className="h-4 w-4" />
           </button>
@@ -139,7 +139,7 @@ function PageZoom({ pageNumber, numPages, renderer, aspect, hits, onClose, onCha
             onClick={() => cambiarZoom(1)}
             disabled={zoom === ZOOM_MAX}
             aria-label="Acercar"
-            className="rounded-lg p-2 text-white/60 transition-colors hover:bg-white/10 hover:text-white disabled:opacity-25 disabled:hover:bg-transparent"
+            className="p-2 text-white/60 transition-colors hover:bg-white/10 hover:text-eco-fg disabled:opacity-25 disabled:hover:bg-transparent"
           >
             <Plus className="h-4 w-4" />
           </button>
@@ -147,7 +147,7 @@ function PageZoom({ pageNumber, numPages, renderer, aspect, hits, onClose, onCha
             type="button"
             onClick={onClose}
             aria-label="Cerrar la lupa"
-            className="ml-2 rounded-lg p-2 text-white/60 transition-colors hover:bg-white/10 hover:text-white"
+            className="ml-2 p-2 text-white/60 transition-colors hover:bg-white/10 hover:text-eco-fg"
           >
             <X className="h-5 w-5" />
           </button>
@@ -163,8 +163,8 @@ function PageZoom({ pageNumber, numPages, renderer, aspect, hits, onClose, onCha
           onPointerCancel={alSoltarPuntero}
           onDoubleClick={() => setZoom(zoom === 1 ? 2 : 1)}
           className={`h-full w-full overflow-auto overscroll-contain p-2 ${
-            zoom > 1 ? "cursor-grab active:cursor-grabbing" : ""
-          }`}
+ zoom > 1 ? "cursor-grab active:cursor-grabbing" : ""
+ }`}
         >
           <div
             className="relative mx-auto bg-white shadow-2xl"
@@ -179,7 +179,7 @@ function PageZoom({ pageNumber, numPages, renderer, aspect, hits, onClose, onCha
             {hits?.map((hit, index) => (
               <mark
                 key={`${hit.x}-${hit.y}-${index}`}
-                className="pointer-events-none absolute rounded-[2px] bg-champagne/40 shadow-[0_0_0_1.5px_#D8BC8A]"
+                className="pointer-events-none absolute bg-champagne/40 shadow-[0_0_0_1.5px_#C9A961]"
                 style={{
                   left: `${hit.x * 100}%`,
                   top: `${hit.y * 100}%`,
@@ -196,7 +196,7 @@ function PageZoom({ pageNumber, numPages, renderer, aspect, hits, onClose, onCha
           onClick={() => onChangePage(pageNumber - 1)}
           disabled={pageNumber <= 1}
           aria-label="Página anterior"
-          className="absolute left-2 top-1/2 -translate-y-1/2 rounded-full border border-white/10 bg-ink/80 p-2.5 text-white/70 backdrop-blur transition-colors hover:border-champagne/40 hover:text-champagne disabled:opacity-20 sm:left-4"
+          className="absolute left-2 top-1/2 -translate-y-1/2 border border-eco-line bg-ink/80 p-2.5 text-white/70 backdrop-blur transition-colors hover:border-champagne/40 hover:text-champagne disabled:opacity-20 sm:left-4"
         >
           <ChevronLeft className="h-5 w-5" />
         </button>
@@ -205,7 +205,7 @@ function PageZoom({ pageNumber, numPages, renderer, aspect, hits, onClose, onCha
           onClick={() => onChangePage(pageNumber + 1)}
           disabled={pageNumber >= numPages}
           aria-label="Página siguiente"
-          className="absolute right-2 top-1/2 -translate-y-1/2 rounded-full border border-white/10 bg-ink/80 p-2.5 text-white/70 backdrop-blur transition-colors hover:border-champagne/40 hover:text-champagne disabled:opacity-20 sm:right-4"
+          className="absolute right-2 top-1/2 -translate-y-1/2 border border-eco-line bg-ink/80 p-2.5 text-white/70 backdrop-blur transition-colors hover:border-champagne/40 hover:text-champagne disabled:opacity-20 sm:right-4"
         >
           <ChevronRight className="h-5 w-5" />
         </button>

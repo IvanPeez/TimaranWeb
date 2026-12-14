@@ -112,7 +112,7 @@ function SearchField({
             }}
             onFocus={() => setAbierto(true)}
             onKeyDown={manejarTecla}
-            className="w-full rounded-xl border border-white/10 bg-white/[0.04] py-2.5 pl-10 pr-9 text-sm text-white placeholder:text-white/35 focus:border-champagne/50 focus:outline-none focus:ring-1 focus:ring-champagne/30 [&::-webkit-search-cancel-button]:hidden"
+            className="w-full border border-eco-line bg-white/[0.04] py-2.5 pl-10 pr-9 text-sm text-eco-fg placeholder:text-white/35 focus:border-champagne/50 focus:outline-none focus:ring-1 focus:ring-champagne/30 [&::-webkit-search-cancel-button]:hidden"
           />
           {hayConsulta && (
             <button
@@ -122,7 +122,7 @@ function SearchField({
                 inputRef?.current?.focus();
               }}
               aria-label="Limpiar búsqueda"
-              className="absolute right-2 top-1/2 flex h-6 w-6 -translate-y-1/2 items-center justify-center rounded-full text-white/40 transition-colors hover:bg-white/10 hover:text-white"
+              className="absolute right-2 top-1/2 flex h-6 w-6 -translate-y-1/2 items-center justify-center text-white/40 transition-colors hover:bg-white/10 hover:text-eco-fg"
             >
               <X className="h-3.5 w-3.5" />
             </button>
@@ -130,7 +130,7 @@ function SearchField({
         </div>
 
         {hayConsulta && (
-          <div className="flex shrink-0 items-center gap-1 rounded-xl border border-white/10 bg-white/[0.04] px-2 py-1">
+          <div className="flex shrink-0 items-center gap-1 border border-eco-line bg-white/[0.04] px-2 py-1">
             <span className="whitespace-nowrap px-1 text-xs tabular-nums text-white/55">
               {results.length ? `${activeIndex + 1}/${results.length}` : "0"}
             </span>
@@ -139,7 +139,7 @@ function SearchField({
               onClick={onPrev}
               disabled={!results.length}
               aria-label="Coincidencia anterior"
-              className="rounded-lg p-1 text-white/55 transition-colors hover:bg-white/10 hover:text-white disabled:opacity-30 disabled:hover:bg-transparent"
+              className="p-1 text-white/55 transition-colors hover:bg-white/10 hover:text-eco-fg disabled:opacity-30 disabled:hover:bg-transparent"
             >
               <ChevronUp className="h-4 w-4" />
             </button>
@@ -148,7 +148,7 @@ function SearchField({
               onClick={onNext}
               disabled={!results.length}
               aria-label="Coincidencia siguiente"
-              className="rounded-lg p-1 text-white/55 transition-colors hover:bg-white/10 hover:text-white disabled:opacity-30 disabled:hover:bg-transparent"
+              className="p-1 text-white/55 transition-colors hover:bg-white/10 hover:text-eco-fg disabled:opacity-30 disabled:hover:bg-transparent"
             >
               <ChevronDown className="h-4 w-4" />
             </button>
@@ -157,8 +157,8 @@ function SearchField({
       </div>
 
       {abierto && hayConsulta && (
-        <div className="absolute left-0 right-0 top-full z-50 mt-2 overflow-hidden rounded-xl border border-white/10 bg-ink-card/95 shadow-2xl backdrop-blur-xl">
-          <div className="flex items-center justify-between gap-3 border-b border-white/[0.07] px-3 py-2">
+        <div className="absolute left-0 right-0 top-full z-50 mt-2 overflow-hidden border border-eco-line bg-eco-bg2/95 shadow-2xl backdrop-blur-xl">
+          <div className="flex items-center justify-between gap-3 border-b border-eco-line px-3 py-2">
             <span className="text-xs text-white/45">
               <span className="text-champagne">{results.length}</span>{" "}
               {results.length === 1 ? "página" : "páginas"}
@@ -180,11 +180,11 @@ function SearchField({
                   onSelect(indice);
                   setAbierto(false);
                 }}
-                className={`flex w-full items-start gap-3 border-b border-white/[0.05] px-3 py-2.5 text-left transition-colors last:border-b-0 hover:bg-white/[0.06] ${
-                  indice === activeIndex ? "bg-champagne/[0.08]" : ""
-                }`}
+                className={`flex w-full items-start gap-3 border-b border-eco-line px-3 py-2.5 text-left transition-colors last:border-b-0 hover:bg-white/[0.06] ${
+ indice === activeIndex ? "bg-champagne/[0.08]" : ""
+ }`}
               >
-                <span className="mt-0.5 shrink-0 rounded-md bg-white/[0.07] px-1.5 py-0.5 text-[11px] tabular-nums text-champagne">
+                <span className="mt-0.5 shrink-0 bg-white/[0.07] px-1.5 py-0.5 text-[11px] tabular-nums text-champagne">
                   {resultado.page}
                 </span>
                 <span className="line-clamp-2 text-xs leading-relaxed text-white/60">
@@ -197,7 +197,7 @@ function SearchField({
               <p className="px-3 py-6 text-center text-xs text-white/40">
                 No encontramos «{query.trim()}» en el catálogo.
                 <br />
-                Prueba con otra palabra o escríbenos por WhatsApp.
+                Intenta con otro término o consulta con un asesor por WhatsApp.
               </p>
             )}
 

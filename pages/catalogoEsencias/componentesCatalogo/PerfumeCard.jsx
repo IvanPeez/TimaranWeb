@@ -1,5 +1,5 @@
 import React from "react";
-import { Check, Plus, Sparkles } from "lucide-react";
+import { ArrowUpRight, Check, Plus, Sparkles } from "lucide-react";
 import { FaWhatsapp } from "react-icons/fa";
 import { AccionesImagen } from "./AccionesImagen";
 import {
@@ -12,21 +12,31 @@ import {
   whatsappLink,
 } from "./catalogUtils";
 
+// Tarjeta al estilo de la referencia "team card": la foto ocupa toda la
+// tarjeta y abajo flota un panel de vidrio con la familia y el nombre. Al pasar
+// el mouse (o al enfocar con teclado) el panel crece hacia arriba, muestra la
+// inspiración y las acciones, y la flecha gira. Las acciones son discretas: el
+// protagonismo es de la foto.
 export function PerfumeCard({ perfume, isSelected, onToggleSelect, onOpen, index = 0 }) {
   const family =
     perfume.family && perfume.family !== "Desconocido" ? perfume.family : null;
 
+  const alternarSeleccion = (event) => {
+    event.stopPropagation();
+    onToggleSelect();
+  };
+
   return (
     <article
-      className="group relative flex flex-col overflow-hidden rounded-2xl border border-white/[0.06] bg-ink-card text-left shadow-lg shadow-black/40 transition-all duration-500 hover:-translate-y-1 hover:border-champagne/40 hover:shadow-2xl hover:shadow-black/60 animate-fade-up"
-      style={{ animationDelay: `${Math.min(index, 9) * 45}ms` }}
+      className="group relative isolate aspect-[4/5] overflow-hidden rounded-2xl bg-eco-bg2 text-left animate-fade-up"
+      style={{ animationDelay: `${Math.min(index, 11) * 40}ms` }}
     >
-      {/* Imagen */}
+      {/* Toda la foto abre el detalle */}
       <button
         type="button"
         onClick={onOpen}
         aria-label={`Ver detalle de ${perfume.newName}`}
-        className="relative block aspect-[4/5] w-full overflow-hidden focus:outline-none focus-visible:ring-2 focus-visible:ring-champagne"
+        className="absolute inset-0 block focus:outline-none"
       >
         <img
           src={pictureOf(perfume)}
@@ -34,118 +44,105 @@ export function PerfumeCard({ perfume, isSelected, onToggleSelect, onOpen, index
           alt={perfume.newName}
           loading={index < 4 ? "eager" : "lazy"}
           decoding="async"
-          className="h-full w-full object-cover transition-transform duration-[900ms] ease-out group-hover:scale-[1.08]"
+          className="h-full w-full object-cover transition-transform duration-700 ease-out group-hover:scale-[1.03]"
         />
-        {/* `pointer-events-none`: el degradado es decoración y estaba tapando
-            la foto, así que el clic derecho caía sobre él y el menú del
-            navegador se quedaba sin "Copiar imagen". */}
-        <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-ink-card via-ink-card/10 to-transparent" />
-
-        {/* Etiquetas */}
-        <div className="absolute left-3 top-3 flex flex-col items-start gap-1.5">
-          {esNovedad(perfume) && (
-            <span className="flex items-center gap-1 rounded-full bg-champagne px-2.5 py-1 text-[10px] font-semibold uppercase tracking-[0.14em] text-ink">
-              <Sparkles className="h-3 w-3" />
-              Novedad
-            </span>
-          )}
-          {perfume.category === "Nicho" && (
-            <span className="rounded-full border border-white/25 bg-black/50 px-2.5 py-1 text-[10px] uppercase tracking-[0.14em] text-white backdrop-blur-md">
-              Nicho
-            </span>
-          )}
-        </div>
-
-        {/* Acciones sobre la foto. Van como <span role="button"> y no como
-            <button> porque toda la imagen ya es un botón y el HTML no admite
-            un botón dentro de otro. */}
-        <div className="absolute right-3 top-3 flex flex-col items-center gap-2">
-          {/* Guardar en la selección */}
-          <span
-            role="button"
-            tabIndex={0}
-            aria-label={
-              isSelected ? "Quitar de mi selección" : "Agregar a mi selección"
-            }
-            onClick={(event) => {
-              event.stopPropagation();
-              onToggleSelect();
-            }}
-            onKeyDown={(event) => {
-              if (event.key === "Enter" || event.key === " ") {
-                event.preventDefault();
-                event.stopPropagation();
-                onToggleSelect();
-              }
-            }}
-            className={`flex h-9 w-9 items-center justify-center rounded-full border backdrop-blur-md transition-all duration-300 ${
-              isSelected
-                ? "border-champagne bg-champagne text-ink"
-                : "border-white/25 bg-black/40 text-white hover:border-champagne hover:text-champagne"
-            }`}
-          >
-            {isSelected ? (
-              <Check className="h-4 w-4" />
-            ) : (
-              <Plus className="h-4 w-4" />
-            )}
-          </span>
-
-          {/* Llevarse la foto sin abrir el detalle: es el gesto que más repite
-              un vendedor mientras recorre la grilla. */}
-          {tieneFoto(perfume) && (
-            <AccionesImagen
-              perfume={perfume}
-              url={pictureOf(perfume)}
-              variante="tarjeta"
-            />
-          )}
-        </div>
-
-        {/* Pill de hover (desktop) */}
-        <span className="pointer-events-none absolute inset-x-0 bottom-3 hidden justify-center md:flex">
-          <span className="translate-y-3 rounded-full border border-white/25 bg-black/50 px-4 py-1.5 text-[11px] uppercase tracking-[0.2em] text-white opacity-0 backdrop-blur-md transition-all duration-500 group-hover:translate-y-0 group-hover:opacity-100">
-            Ver detalle
-          </span>
-        </span>
       </button>
 
-      {/* Contenido */}
-      <div className="flex flex-1 flex-col p-4">
-        <p className="min-h-[14px] text-[10px] uppercase tracking-[0.22em] text-champagne/70">
-          {family || " "}
-        </p>
+      {/* Etiquetas */}
+      <div className="pointer-events-none absolute left-2 top-2 flex flex-col items-start gap-1">
+        {esNovedad(perfume) && (
+          <span className="flex items-center gap-1 rounded-full bg-eco-gold px-2 py-0.5 text-[9px] font-semibold uppercase tracking-[0.16em] text-ink">
+            <Sparkles className="h-2.5 w-2.5" />
+            Novedad
+          </span>
+        )}
+        {perfume.category === "Nicho" && (
+          <span className="rounded-full border border-white/20 bg-black/40 px-2 py-0.5 text-[9px] uppercase tracking-[0.16em] text-eco-fg/90 backdrop-blur-md">
+            Nicho
+          </span>
+        )}
+      </div>
 
-        <h3 className="mt-1 font-titleAlt text-xl italic leading-tight text-white">
-          {perfume.newName}
-        </h3>
+      {/* Acciones rápidas, pequeñas y translúcidas */}
+      <div className="absolute right-2 top-2 flex flex-col items-center gap-1.5">
+        <button
+          type="button"
+          aria-label={isSelected ? "Quitar de mi selección" : "Agregar a mi selección"}
+          aria-pressed={isSelected}
+          onClick={alternarSeleccion}
+          className={`flex h-7 w-7 items-center justify-center rounded-lg border backdrop-blur-md transition-colors duration-300 ${
+            isSelected
+              ? "border-eco-gold bg-eco-gold text-ink"
+              : "border-white/15 bg-black/30 text-eco-fg/85 hover:border-eco-gold hover:text-eco-gold"
+          }`}
+        >
+          {isSelected ? <Check className="h-3.5 w-3.5" /> : <Plus className="h-3.5 w-3.5" />}
+        </button>
 
-        <p className="mt-1 text-xs leading-snug text-white/45">
-          Inspirada en {inspiredBy(perfume.name)}
-        </p>
+        {/* Llevarse la foto sin abrir el detalle: es el gesto que más repite
+            un vendedor mientras recorre la grilla. */}
+        {tieneFoto(perfume) && (
+          <AccionesImagen perfume={perfume} url={pictureOf(perfume)} variante="tarjeta" />
+        )}
+      </div>
 
-        <div className="mt-4 flex items-center gap-2 border-t border-white/[0.06] pt-3">
+      {/* Panel de vidrio */}
+      <div className="absolute inset-x-2 bottom-2 rounded-xl border border-white/10 bg-ink/55 p-3 backdrop-blur-md transition-colors duration-500 group-hover:bg-ink/70">
+        <div className="flex items-start justify-between gap-2">
+          <div className="min-w-0">
+            {family && (
+              <span className="inline-block max-w-full truncate rounded-full border border-eco-fg/25 px-2 py-0.5 text-[9px] uppercase tracking-[0.16em] text-eco-fg/85">
+                {family}
+              </span>
+            )}
+            <h3 className="mt-1.5 truncate text-base font-light leading-tight tracking-[-0.01em] text-eco-fg sm:text-lg">
+              {perfume.newName}
+            </h3>
+          </div>
+
           <button
             type="button"
-            onClick={onToggleSelect}
-            className={`flex-1 rounded-lg border px-3 py-2 text-[11px] font-medium uppercase tracking-[0.12em] transition-colors duration-300 ${
-              isSelected
-                ? "border-champagne/60 bg-champagne/10 text-champagne"
-                : "border-white/15 text-white/70 hover:border-champagne/60 hover:text-champagne"
-            }`}
+            onClick={onOpen}
+            aria-label={`Abrir ${perfume.newName}`}
+            className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-ink/70 text-eco-fg/85 transition-colors hover:text-eco-gold"
           >
-            {isSelected ? "Agregada" : "Cotizar"}
+            <ArrowUpRight className="h-3.5 w-3.5 transition-transform duration-500 ease-out group-hover:rotate-180" />
           </button>
+        </div>
 
-          <a
-            href={whatsappLink(singleQuoteMessage(perfume))}
-            target="_blank"
-            rel="noopener noreferrer"
-            aria-label={`Consultar ${perfume.newName} por WhatsApp`}
-            className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg border border-white/15 text-white/70 transition-colors duration-300 hover:border-[#25D366] hover:text-[#25D366]"
-          >
-            <FaWhatsapp className="h-4 w-4" />
-          </a>
+        {/* Parte que se despliega: grid 0fr -> 1fr anima la altura real */}
+        <div className="grid grid-rows-[0fr] transition-[grid-template-rows] duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] group-focus-within:grid-rows-[1fr] group-hover:grid-rows-[1fr]">
+          <div className="min-h-0 overflow-hidden">
+            <p className="pt-2 text-xs leading-snug text-eco-fg/70">
+              Inspirada en {inspiredBy(perfume.name)}
+            </p>
+            <p className="mt-1 text-[10px] uppercase tracking-[0.16em] text-eco-muted">
+              {[perfume.gender, perfume.category].filter(Boolean).join(" · ")}
+            </p>
+
+            <div className="mt-3 flex items-center gap-4 border-t border-white/10 pt-2.5 text-[11px]">
+              <button
+                type="button"
+                onClick={alternarSeleccion}
+                className={`flex items-center gap-1.5 transition-colors ${
+                  isSelected ? "text-eco-gold" : "text-eco-fg/75 hover:text-eco-gold"
+                }`}
+              >
+                {isSelected ? <Check className="h-3 w-3" /> : <Plus className="h-3 w-3" />}
+                {isSelected ? "En selección" : "Cotizar"}
+              </button>
+              <a
+                href={whatsappLink(singleQuoteMessage(perfume))}
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label={`Consultar ${perfume.newName} por WhatsApp`}
+                className="flex items-center gap-1.5 text-eco-fg/75 transition-colors hover:text-[#25D366]"
+              >
+                <FaWhatsapp className="h-3 w-3" />
+                Consultar
+              </a>
+            </div>
+          </div>
         </div>
       </div>
     </article>

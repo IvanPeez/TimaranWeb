@@ -1,8 +1,7 @@
 import React from "react";
-import { Link } from "react-router-dom";
-import { motion } from "framer-motion";
 import { FaWhatsapp } from "react-icons/fa";
 import { landingMessage, whatsappLink } from "../../utils/contacto";
+import { BlockHead, EcoCta, GoldRule, Odometer, Reveal } from "../Eco/Eco";
 
 // Cifras redondeadas a la baja a propósito: así no hay que tocar la landing
 // cada vez que crece el catálogo, y evitamos importar esenciasBack.js (497 KB)
@@ -23,96 +22,87 @@ const PASOS = [
   },
   {
     n: "02",
-    titulo: "Te cotizamos",
+    titulo: "Recibe tu cotización",
     texto:
-      "Nos envías la lista por WhatsApp y un asesor te responde con precios por gramo, presentaciones y disponibilidad.",
+      "Envía tu lista por WhatsApp y un asesor te responderá con precios por gramo, presentaciones y disponibilidad.",
   },
   {
     n: "03",
-    titulo: "Recibes tu pedido",
+    titulo: "Recibe tu pedido",
     texto:
-      "Coordinamos el despacho a toda Colombia. Desde 120 gramos por referencia, sin pedidos mínimos imposibles.",
+      "Despachamos a toda Colombia. El pedido mínimo es de 120 gramos por referencia.",
   },
 ];
 
 const ComoComprar = () => {
   return (
-    <section className="bg-ink px-4 py-20 sm:px-6">
-      <div className="mx-auto max-w-6xl">
-        {/* Franja de evidencia */}
-        <dl className="grid grid-cols-2 gap-x-6 gap-y-8 border-b border-white/10 pb-12 md:grid-cols-4">
-          {EVIDENCIA.map((item) => (
-            <div key={item.texto} className="text-center">
-              <dt className="font-titleAlt text-4xl italic text-champagne sm:text-5xl">
-                {item.dato}
-              </dt>
-              <dd className="mt-2 text-[11px] uppercase tracking-[0.16em] text-white/45">
-                {item.texto}
+    <section className="bg-ink">
+      <div className="eco-container">
+        {/* Cifras, como las de Ecosistema: número fino y dorado sobre una línea */}
+        <dl className="grid grid-cols-1 gap-x-6 gap-y-12 pb-24 text-left sm:grid-cols-2 lg:grid-cols-4">
+          {EVIDENCIA.map((item, index) => (
+            <Reveal
+              key={item.texto}
+              delay={index * 0.08}
+              className="flex flex-col-reverse gap-3 border-t border-eco-line pt-4 [container-type:inline-size]"
+            >
+              <dt className="eco-meta text-eco-muted">{item.texto}</dt>
+              <dd className="eco-figure" style={{ fontSize: "min(var(--fs-num), 26cqi)" }}>
+                <Odometer value={item.dato} />
               </dd>
-            </div>
+            </Reveal>
           ))}
         </dl>
 
-        {/* Pasos */}
-        <div className="pt-16 text-center">
-          <p className="text-[11px] uppercase tracking-[0.3em] text-champagne">
-            Sin carrito, sin vueltas
-          </p>
-          <h2 className="mt-4 font-titleAlt text-4xl italic text-white sm:text-5xl">
-            Cómo se compra
-          </h2>
-        </div>
+        <div className="eco-block">
+          <BlockHead
+            num="02"
+            label="Proceso de compra"
+            title="Cómo comprar"
+            note="Los precios no se publican porque el valor por gramo depende del volumen de cada pedido. Cada cotización se prepara según tus cantidades."
+          />
 
-        <div className="mt-12 grid gap-px overflow-hidden rounded-2xl bg-white/10 md:grid-cols-3">
-          {PASOS.map((paso, index) => (
-            <motion.div
-              key={paso.n}
-              initial={{ y: 24, opacity: 0 }}
-              whileInView={{ y: 0, opacity: 1 }}
-              viewport={{ once: true }}
-              transition={{ delay: index * 0.1, duration: 0.5, ease: "easeOut" }}
-              className="bg-ink-card px-7 py-9 text-left"
-            >
-              <span className="font-titleAlt text-3xl italic text-champagne/40">
-                {paso.n}
-              </span>
-              <h3 className="mt-3 text-base font-semibold uppercase tracking-[0.1em] text-white">
-                {paso.titulo}
-              </h3>
-              <p className="mt-3 text-sm leading-relaxed text-white/50">
-                {paso.texto}
-              </p>
-            </motion.div>
-          ))}
-        </div>
+          <div>
+            <ol className="border-t border-eco-line">
+              {PASOS.map((paso, index) => (
+                <Reveal
+                  as="li"
+                  key={paso.n}
+                  delay={index * 0.08}
+                  className="grid grid-cols-[3rem_1fr] items-baseline gap-x-4 border-b border-eco-line py-6 sm:grid-cols-[5rem_1fr_1.4fr] sm:gap-x-6"
+                >
+                  <span className="eco-meta tabular-nums text-eco-gold">{paso.n}</span>
+                  <h3 className="eco-h3 font-light text-eco-fg">{paso.titulo}</h3>
+                  <p className="col-start-2 mt-2 text-sm leading-relaxed text-eco-muted sm:col-start-3 sm:mt-0 sm:text-base">
+                    {paso.texto}
+                  </p>
+                </Reveal>
+              ))}
+            </ol>
 
-        {/* Por qué no hay precios publicados */}
-        <p className="mx-auto mt-10 max-w-2xl text-center text-sm leading-relaxed text-white/40">
-          ¿Por qué no ves precios en la web? Porque el valor por gramo cambia
-          según la cantidad que lleves: cotizamos a tu medida en lugar de
-          publicar una lista que no aplicaría a tu caso.
-        </p>
-
-        <div className="mt-10 flex flex-col justify-center gap-3 sm:flex-row">
-          <Link
-            to="/esencias"
-            className="flex items-center justify-center rounded-xl bg-champagne px-7 py-3.5 text-sm font-semibold uppercase tracking-[0.14em] text-ink transition-colors duration-300 hover:bg-champagne-light"
-          >
-            Empezar por el catálogo
-          </Link>
-          <a
-            href={whatsappLink(
-              landingMessage(
-                "Quiero cotizar esencias e insumos para perfumería. ¿Me ayudan?"
-              )
-            )}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="flex items-center justify-center gap-2 rounded-xl border border-white/20 px-7 py-3.5 text-sm font-medium uppercase tracking-[0.14em] text-white transition-colors duration-300 hover:border-champagne hover:text-champagne"
-          >
-            <FaWhatsapp className="h-4 w-4" />
-            Pedir cotización
-          </a>
+            <Reveal className="mt-12 grid justify-items-start gap-5">
+              <GoldRule inView className="w-full max-w-sm" />
+              <div className="flex flex-col gap-3 sm:flex-row">
+                <EcoCta to="/esencias" variant="solid" size="lg">
+                  Empezar por el catálogo
+                </EcoCta>
+                <EcoCta
+                  href={whatsappLink(
+                    landingMessage(
+                      "Solicito una cotización de esencias e insumos para perfumería."
+                    )
+                  )}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  variant="line"
+                  size="lg"
+                  icon={FaWhatsapp}
+                >
+                  Pedir cotización
+                </EcoCta>
+              </div>
+            </Reveal>
+          </div>
         </div>
       </div>
     </section>

@@ -113,7 +113,7 @@ export function AccionesSeleccion({ items }) {
         return;
       }
       console.error("[catalogo] No se pudieron preparar las imágenes:", error);
-      setAviso("No se pudo, inténtalo de nuevo");
+      setAviso("No fue posible completar la acción. Inténtalo de nuevo.");
       setEstado("error");
     }
 
@@ -145,7 +145,7 @@ export function AccionesSeleccion({ items }) {
       ejecutar(
         // Sin portapapeles de imágenes queda la lámina como archivo.
         () => (conPortapapeles ? copiarLamina(imagenes) : descargarLamina(imagenes)),
-        conPortapapeles ? "¡Lámina copiada!" : "Lámina descargada"
+        conPortapapeles ? "Lámina copiada" : "Lámina descargada"
       ),
     [conPortapapeles, ejecutar, imagenes]
   );
@@ -168,7 +168,7 @@ export function AccionesSeleccion({ items }) {
           : null;
 
   const boton =
-    "flex items-center justify-center gap-2 rounded-xl border px-4 py-2.5 text-xs font-medium uppercase tracking-[0.12em] transition-colors duration-300 disabled:cursor-not-allowed disabled:opacity-50";
+    "flex items-center justify-center gap-2 border px-4 py-2.5 text-xs font-medium uppercase tracking-[0.12em] transition-colors duration-300 disabled:cursor-not-allowed disabled:opacity-50";
   const normal = "border-white/15 text-white/75 hover:border-champagne hover:text-champagne";
   const tono =
     estado === "hecho"
@@ -185,7 +185,7 @@ export function AccionesSeleccion({ items }) {
     );
 
   return (
-    <div className="mt-3 border-t border-white/[0.07] pt-3">
+    <div className="mt-3 border-t border-eco-line pt-3">
       <div className="flex flex-wrap items-baseline justify-between gap-2">
         <h3 className="text-xs uppercase tracking-[0.22em] text-white/60">
           Imágenes de la selección
@@ -216,7 +216,7 @@ export function AccionesSeleccion({ items }) {
             que el botón no puede prometer que la copia. */}
         <button type="button" onClick={copiar} disabled={bloqueado} className={`${boton} ${tono}`}>
           {marca(conPortapapeles ? Copy : Download)}
-          {conPortapapeles ? "Copiar lámina" : "Bajar lámina"}
+          {conPortapapeles ? "Copiar lámina" : "Descargar lámina"}
         </button>
       </div>
 

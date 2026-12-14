@@ -17,10 +17,10 @@ export function QuoteTray({ items, onRemove, onClear }) {
 
   return (
     <div className="fixed inset-x-0 bottom-0 z-[60] animate-tray-in px-3 pb-3 sm:px-6 sm:pb-6">
-      <div className="mx-auto max-w-3xl overflow-hidden rounded-2xl border border-champagne/30 bg-ink-soft/95 shadow-2xl shadow-black/70 backdrop-blur-xl">
+      <div className="mx-auto max-w-3xl overflow-hidden rounded-2xl border border-champagne/30 bg-eco-bg2/95 shadow-2xl shadow-black/70 backdrop-blur-xl">
         {/* Lista desplegable */}
         {isOpen && (
-          <div className="max-h-64 overflow-y-auto border-b border-white/[0.07] p-3">
+          <div className="max-h-64 overflow-y-auto border-b border-eco-line p-3">
             <ul className="space-y-1">
               {items.map((item) => (
                 <li
@@ -34,7 +34,7 @@ export function QuoteTray({ items, onRemove, onClear }) {
                     className="h-10 w-10 shrink-0 rounded-md object-cover"
                   />
                   <div className="min-w-0 flex-1 text-left">
-                    <p className="truncate font-titleAlt text-base italic text-white">
+                    <p className="truncate font-light tracking-[-0.03em] text-base text-eco-fg">
                       {item.newName}
                     </p>
                     <p className="truncate text-[11px] text-white/40">
@@ -45,7 +45,7 @@ export function QuoteTray({ items, onRemove, onClear }) {
                     type="button"
                     onClick={() => onRemove(item.id)}
                     aria-label={`Quitar ${item.newName}`}
-                    className="flex h-7 w-7 items-center justify-center rounded-full text-white/40 transition-colors hover:bg-white/10 hover:text-white"
+                    className="flex h-7 w-7 items-center justify-center rounded-full text-white/40 transition-colors hover:bg-white/10 hover:text-eco-fg"
                   >
                     <X className="h-3.5 w-3.5" />
                   </button>
@@ -81,7 +81,7 @@ export function QuoteTray({ items, onRemove, onClear }) {
               {items.length}
             </span>
             <span className="min-w-0">
-              <span className="block text-sm font-medium text-white">
+              <span className="block text-sm font-medium text-eco-fg">
                 Mi selección
               </span>
               <span className="block truncate text-[11px] text-white/45">

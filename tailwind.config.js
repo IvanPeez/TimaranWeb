@@ -4,11 +4,17 @@ export default {
     "./index.html",
     "./{src,pages,components,utils}/**/*.{js,ts,jsx,tsx}",
   ],
+  // Variantes de EcoCta (components/Eco/Eco.jsx): se arman con `eco-cta--${variant}`
+  // y el escáner de Tailwind no las ve, así que se conservan a mano.
+  safelist: ["eco-cta--line", "eco-cta--solid", "eco-cta--text", "eco-cta--lg"],
   theme: {
     
     extend: {
       fontFamily:{
-        generalSans: ['General Sans', 'sans-serif'],
+        // Clash Grotesk es la voz de Ecosistema; generalSans apunta a ella para que
+        // las vistas que aún usan esa clase hereden la misma tipografía.
+        clash: ['"Clash Grotesk"', 'system-ui', 'sans-serif'],
+        generalSans: ['"Clash Grotesk"', 'system-ui', 'sans-serif'],
         title: ['"Baskervville"', 'serif'],
         titleAlt: ['"Bodoni Moda"', 'serif'],
       },
@@ -18,14 +24,23 @@ export default {
         linkColor: "#4286F4",    // Color dorado (ejemplo)
         grayDark: "#4C4C4C",
         grayLight: "#CDCDCD",
-        // Paleta del catálogo de esencias
+        // Paleta del catálogo de esencias, alineada con el dorado de Ecosistema
         champagne: {
-          DEFAULT: "#D8BC8A",
-          light: "#EDDCB9",
+          DEFAULT: "#C9A961",
+          light: "#E6D3A3",
           dark: "#A2814A",
         },
+        eco: {
+          bg: "#0A0A0A",
+          bg2: "#141414",
+          fg: "#F2F0EB",
+          muted: "#8C8A85",
+          line: "rgb(242 240 235 / 0.16)",
+          gold: "#C9A961",
+          gold2: "#E6D3A3",
+        },
         ink: {
-          DEFAULT: "#0A0A0B",
+          DEFAULT: "#0A0A0A",
           soft: "#111113",
           card: "#17171A",
           line: "#26262B",

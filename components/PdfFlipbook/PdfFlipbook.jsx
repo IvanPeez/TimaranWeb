@@ -423,7 +423,7 @@ function PdfFlipbook({ fileUrl, catalogoId, downloadName = "catalogo.pdf", actio
   );
 
   const botonBarra =
-    "flex h-9 w-9 items-center justify-center rounded-xl border border-white/10 bg-white/[0.04] text-white/60 transition-colors hover:border-champagne/40 hover:text-champagne disabled:opacity-30 disabled:hover:border-white/10 disabled:hover:text-white/60";
+    "flex h-9 w-9 items-center justify-center border border-eco-line bg-white/[0.04] text-white/60 transition-colors hover:border-champagne/40 hover:text-champagne disabled:opacity-30 disabled:hover:border-eco-line disabled:hover:text-white/60";
 
   return (
     <ViewerProvider value={contexto}>
@@ -433,7 +433,7 @@ function PdfFlipbook({ fileUrl, catalogoId, downloadName = "catalogo.pdf", actio
         {/* `relative z-40` no es decorativo: backdrop-blur crea un contexto de
             apilamiento y, sin z-index propio, el área del libro (posterior en el
             DOM) se dibujaba encima y se comía los clics en los resultados. */}
-        <div className="relative z-40 shrink-0 border-b border-white/[0.07] bg-ink/90 backdrop-blur-xl">
+        <div className="relative z-40 shrink-0 border-b border-eco-line bg-ink/90 backdrop-blur-xl">
           <div className="mx-auto flex max-w-[1600px] items-center gap-2 px-3 py-2.5 sm:px-6">
             <SearchField
               query={query}
@@ -574,7 +574,7 @@ function PdfFlipbook({ fileUrl, catalogoId, downloadName = "catalogo.pdf", actio
                 onClick={() => hojear(-1)}
                 disabled={currentIndex === 0}
                 aria-label="Página anterior"
-                className="absolute left-1 top-1/2 -translate-y-1/2 rounded-full border border-white/10 bg-ink/70 p-2 text-white/70 backdrop-blur transition-colors hover:border-champagne/40 hover:text-champagne disabled:opacity-20 sm:left-3 sm:p-2.5"
+                className="absolute left-1 top-1/2 -translate-y-1/2 border border-eco-line bg-ink/70 p-2 text-white/70 backdrop-blur transition-colors hover:border-champagne/40 hover:text-champagne disabled:opacity-20 sm:left-3 sm:p-2.5"
               >
                 <ChevronLeft className="h-5 w-5" />
               </button>
@@ -583,7 +583,7 @@ function PdfFlipbook({ fileUrl, catalogoId, downloadName = "catalogo.pdf", actio
                 onClick={() => hojear(1)}
                 disabled={paginaFinalVisible >= numPages}
                 aria-label="Página siguiente"
-                className="absolute right-1 top-1/2 -translate-y-1/2 rounded-full border border-white/10 bg-ink/70 p-2 text-white/70 backdrop-blur transition-colors hover:border-champagne/40 hover:text-champagne disabled:opacity-20 sm:right-3 sm:p-2.5"
+                className="absolute right-1 top-1/2 -translate-y-1/2 border border-eco-line bg-ink/70 p-2 text-white/70 backdrop-blur transition-colors hover:border-champagne/40 hover:text-champagne disabled:opacity-20 sm:right-3 sm:p-2.5"
               >
                 <ChevronRight className="h-5 w-5" />
               </button>
@@ -595,9 +595,9 @@ function PdfFlipbook({ fileUrl, catalogoId, downloadName = "catalogo.pdf", actio
               <Loader2 className="h-6 w-6 animate-spin text-champagne" />
               {descargando ? (
                 <div className="w-full max-w-xs">
-                  <div className="h-1 overflow-hidden rounded-full bg-white/10">
+                  <div className="h-1 overflow-hidden bg-white/10">
                     <div
-                      className="h-full rounded-full bg-champagne transition-[width] duration-200"
+                      className="h-full bg-champagne transition-[width] duration-200"
                       style={{ width: `${Math.round(catalogo.progreso * 100)}%` }}
                     />
                   </div>
@@ -616,8 +616,8 @@ function PdfFlipbook({ fileUrl, catalogoId, downloadName = "catalogo.pdf", actio
           {fallo && (
             <div className="absolute inset-0 flex flex-col items-center justify-center gap-4 px-6 text-center">
               <TriangleAlert className="h-7 w-7 text-champagne/70" />
-              <p className="font-titleAlt text-2xl italic text-white">
-                No pudimos abrir el catálogo
+              <p className="font-light tracking-[-0.03em] text-2xl text-eco-fg">
+                No fue posible abrir el catálogo
               </p>
               <p className="max-w-sm text-sm text-white/45">
                 {fallo?.message || "Revisa tu conexión e inténtalo de nuevo."}
@@ -628,7 +628,7 @@ function PdfFlipbook({ fileUrl, catalogoId, downloadName = "catalogo.pdf", actio
                 <button
                   type="button"
                   onClick={descargarCopia}
-                  className="mt-1 flex items-center gap-2 rounded-xl bg-champagne px-6 py-3 text-sm font-semibold uppercase tracking-[0.14em] text-ink transition-colors hover:bg-champagne-light"
+                  className="mt-1 flex items-center gap-2 bg-champagne px-6 py-3 text-sm font-semibold uppercase tracking-[0.14em] text-ink transition-colors hover:bg-champagne-light"
                 >
                   <Download className="h-4 w-4" />
                   Descargar el PDF
@@ -638,7 +638,7 @@ function PdfFlipbook({ fileUrl, catalogoId, downloadName = "catalogo.pdf", actio
                   <a
                     href={enlaceDescarga(fileUrl)}
                     download={downloadName}
-                    className="mt-1 flex items-center gap-2 rounded-xl bg-champagne px-6 py-3 text-sm font-semibold uppercase tracking-[0.14em] text-ink transition-colors hover:bg-champagne-light"
+                    className="mt-1 flex items-center gap-2 bg-champagne px-6 py-3 text-sm font-semibold uppercase tracking-[0.14em] text-ink transition-colors hover:bg-champagne-light"
                   >
                     <Download className="h-4 w-4" />
                     Descargar el PDF
@@ -654,12 +654,11 @@ function PdfFlipbook({ fileUrl, catalogoId, downloadName = "catalogo.pdf", actio
           {sinConfigurar && (
             <div className="absolute inset-0 flex flex-col items-center justify-center gap-4 px-6 text-center">
               <TriangleAlert className="h-7 w-7 text-champagne/70" />
-              <p className="font-titleAlt text-2xl italic text-white">
+              <p className="font-light tracking-[-0.03em] text-2xl text-eco-fg">
                 Catálogo no disponible
               </p>
               <p className="max-w-sm text-sm text-white/45">
-                Estamos actualizando este catálogo. Escríbenos y te lo pasamos
-                por WhatsApp mientras tanto.
+                Este catálogo se encuentra en actualización. Mientras tanto, puedes solicitarlo a un asesor por WhatsApp.
               </p>
             </div>
           )}
@@ -678,7 +677,7 @@ function PdfFlipbook({ fileUrl, catalogoId, downloadName = "catalogo.pdf", actio
         </div>
 
         {/* Pie: recorrido del catálogo y salidas a WhatsApp */}
-        <div className="shrink-0 border-t border-white/[0.07] bg-ink-soft">
+        <div className="shrink-0 border-t border-eco-line bg-eco-bg2">
           <div className="mx-auto flex max-w-[1600px] flex-col gap-2 px-4 py-2.5 sm:flex-row sm:items-center sm:gap-4 sm:px-6">
             {/* Sin catálogo cargado, un "1 / …" con la barra vacía sólo
                 confunde: el pie se queda con las salidas a WhatsApp. */}
@@ -701,7 +700,7 @@ function PdfFlipbook({ fileUrl, catalogoId, downloadName = "catalogo.pdf", actio
                     value={paginaActual}
                     aria-label="Ir a una página"
                     onChange={(event) => irAPagina(Number(event.target.value))}
-                    className="h-1 min-w-0 flex-1 cursor-pointer appearance-none rounded-full bg-white/10 accent-champagne"
+                    className="h-1 min-w-0 flex-1 cursor-pointer appearance-none bg-white/10 accent-champagne"
                   />
                 </>
               )}

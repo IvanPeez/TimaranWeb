@@ -1,5 +1,4 @@
 import React from "react";
-import { motion } from "framer-motion";
 import { Link } from "react-router-dom";
 import { Link as ScrollLink } from "react-scroll";
 import { FaWhatsapp } from "react-icons/fa";
@@ -9,24 +8,47 @@ import {
   WHATSAPP_DISPLAY,
   whatsappLink,
 } from "../../utils/contacto";
+import { EcoCta, GoldRule, Reveal } from "../Eco/Eco";
+
+const enlace = "eco-link cursor-pointer text-eco-fg/70";
 
 const Footer = () => {
   return (
-    <footer id="contacto" className="bg-ink border-t border-white/10 text-white py-12">
-      <motion.div
-        initial={{ y: 100, opacity: 0 }}
-        whileInView={{ y: 0, opacity: 1 }}
-        transition={{ duration: 0.3 }}
-        viewport={{ once: true }}
-        className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8"
-      >
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-10 text-center md:text-left">
+    <footer id="contacto" className="border-t border-eco-line bg-ink text-left text-eco-fg">
+      <div className="eco-container">
+        {/* Cierre: el lema grande y la invitación a cotizar, como en Ecosistema */}
+        <div className="grid gap-10 py-24 lg:grid-cols-[1fr_auto] lg:items-end">
+          <div>
+            <Reveal as="p" className="eco-meta text-eco-gold">
+              Distribuciones Timaran
+            </Reveal>
+            <Reveal as="p" delay={0.08} className="eco-h1 mt-5 max-w-[10ch]">
+              Consume más esencia
+            </Reveal>
+          </div>
+          <Reveal delay={0.16}>
+            <EcoCta
+              href={whatsappLink(advisorMessage())}
+              target="_blank"
+              rel="noopener noreferrer"
+              variant="solid"
+              size="lg"
+              icon={FaWhatsapp}
+            >
+              Contactar por WhatsApp
+            </EcoCta>
+          </Reveal>
+        </div>
+
+        <GoldRule inView className="w-full" />
+
+        <div className="grid grid-cols-1 gap-12 py-16 md:grid-cols-3">
           {/* Marca */}
-          <div className="flex flex-col items-center md:items-start gap-4">
-            <Link to="/">
-              <img src={logoFooter} alt="Distribuciones Timarán" className="w-36" />
+          <div className="flex flex-col gap-5">
+            <Link to="/" aria-label="Inicio">
+              <img src={logoFooter} alt="Distribuciones Timarán" className="w-28" />
             </Link>
-            <p className="text-sm text-white/50 max-w-xs">
+            <p className="max-w-xs text-sm text-eco-muted">
               Insumos para perfumería fina: esencias, envases, alcohol,
               fijadores y maquinaria.
             </p>
@@ -34,55 +56,40 @@ const Footer = () => {
 
           {/* Navegación */}
           <div>
-            <h3 className="text-xs uppercase tracking-[0.2em] text-champagne mb-4">
-              Explora
-            </h3>
-            <ul className="flex flex-col gap-2 text-sm">
+            <h3 className="eco-meta mb-5 text-eco-gold">Explora</h3>
+            <ul className="flex flex-col items-start gap-2.5 text-sm">
               <li>
-                <ScrollLink
-                  to="home"
-                  smooth={true}
-                  duration={500}
-                  offset={-70}
-                  className="cursor-pointer hover:text-champagne"
-                >
+                <ScrollLink to="home" smooth={true} duration={500} offset={-70} className={enlace}>
                   Inicio
                 </ScrollLink>
               </li>
               <li>
-                <Link to="/esencias" className="hover:text-champagne">
+                <Link to="/esencias" className={enlace}>
                   Catálogo de esencias
                 </Link>
               </li>
               <li>
-                <Link to="/envases" className="hover:text-champagne">
+                <Link to="/envases" className={enlace}>
                   Insumos y envases
                 </Link>
               </li>
               <li>
-                <Link to="/esencias/pdf" className="hover:text-champagne">
+                <Link to="/esencias/pdf" className={enlace}>
                   Catálogo en PDF
                 </Link>
               </li>
               <li>
-                <ScrollLink
-                  to="faqs"
-                  smooth={true}
-                  duration={500}
-                  offset={-70}
-                  className="cursor-pointer hover:text-champagne"
-                >
+                <a href={`${import.meta.env.BASE_URL}ecosistema/`} className={enlace}>
+                  Ecosistema
+                </a>
+              </li>
+              <li>
+                <ScrollLink to="faqs" smooth={true} duration={500} offset={-70} className={enlace}>
                   Preguntas frecuentes
                 </ScrollLink>
               </li>
               <li>
-                <ScrollLink
-                  to="nosotros"
-                  smooth={true}
-                  duration={500}
-                  offset={-70}
-                  className="cursor-pointer hover:text-champagne"
-                >
+                <ScrollLink to="nosotros" smooth={true} duration={500} offset={-70} className={enlace}>
                   Nosotros
                 </ScrollLink>
               </li>
@@ -91,41 +98,24 @@ const Footer = () => {
 
           {/* Contacto */}
           <div>
-            <h3 className="text-xs uppercase tracking-[0.2em] text-champagne mb-4">
-              Contáctanos
-            </h3>
-            <ul className="flex flex-col gap-2 text-sm text-white/70">
+            <h3 className="eco-meta mb-5 text-eco-gold">Contáctanos</h3>
+            <ul className="flex flex-col items-start gap-2.5 text-sm text-eco-fg/70">
               <li>
-                <a
-                  href="mailto:distribucionestimaran7@gmail.com"
-                  className="hover:text-champagne"
-                >
+                <a href="mailto:distribucionestimaran7@gmail.com" className={enlace}>
                   distribucionestimaran7@gmail.com
                 </a>
               </li>
               <li>{WHATSAPP_DISPLAY} · 300 7625437 · 300 6585835</li>
               <li>Cra. 5 # 36A-36 B/ Las Delicias — Cali, Colombia</li>
             </ul>
-
-            <a
-              href={whatsappLink(advisorMessage())}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="mt-5 inline-flex items-center gap-2 rounded-xl bg-champagne px-5 py-3 text-xs font-semibold uppercase tracking-[0.12em] text-ink transition-colors hover:bg-champagne-light"
-            >
-              <FaWhatsapp size={16} />
-              Escríbenos por WhatsApp
-            </a>
           </div>
         </div>
 
-        <div className="border-t border-white/10 my-8"></div>
-
-        <div className="text-center text-xs text-white/40">
-          © {new Date().getFullYear()} Distribuciones Timaran. Todos los
-          derechos reservados.
+        <div className="eco-meta flex flex-col justify-between gap-2 border-t border-eco-line py-6 text-eco-muted sm:flex-row">
+          <span>© {new Date().getFullYear()} Distribuciones Timaran</span>
+          <span>Todos los derechos reservados</span>
         </div>
-      </motion.div>
+      </div>
     </footer>
   );
 };

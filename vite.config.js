@@ -1,5 +1,30 @@
 import { defineConfig } from 'vite'
 import react from '@vitejs/plugin-react'
+import { existsSync, statSync } from 'node:fs'
+import { join } from 'node:path'
+
+// public/novedades y public/ecosistema son páginas estáticas aparte. En dev,
+// Vite no sirve el index.html de una carpeta de public/ para /carpeta/: cae en
+// el fallback SPA, la app de React redirige a la misma URL y la página se
+// recarga en bucle. Este middleware reescribe /carpeta/ a /carpeta/index.html.
+function paginasEstaticasDePublic() {
+  const reescribir = (base) => (req, _res, next) => {
+    const [ruta, query = ''] = (req.url || '').split('?')
+    if (ruta.startsWith(base) && ruta.endsWith('/') && ruta !== base) {
+      const archivo = join(process.cwd(), 'public', decodeURIComponent(ruta.slice(base.length)), 'index.html')
+      if (existsSync(archivo) && statSync(archivo).isFile()) {
+        req.url = `${ruta}index.html${query ? `?${query}` : ''}`
+      }
+    }
+    next()
+  }
+  return {
+    name: 'paginas-estaticas-de-public',
+    configureServer(server) {
+      server.middlewares.use(reescribir(server.config.base))
+    },
+  }
+}
 
 // GitHub Pages sirve el sitio bajo /TimaranWeb/, pero Vercel lo sirve desde la
 // raíz del dominio. Con un base fijo, uno de los dos queda con todos los assets
@@ -8,7 +33,7 @@ const base = process.env.VERCEL ? '/' : '/TimaranWeb/'
 
 // https://vite.dev/config/
 export default defineConfig({
-  plugins: [react()],
+  plugins: [react(), paginasEstaticasDePublic()],
   base,
   // La app usa BrowserRouter (URLs sin #). En dev, Vite ya sirve index.html
   // para cualquier ruta desconocida; en producción el fallback lo dan

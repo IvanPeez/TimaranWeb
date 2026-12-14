@@ -9,10 +9,15 @@ import Footer from "../../components/footer/main";
 import ComoComprar from "../../components/ComoComprar/ComoComprar";
 import Faqs from "../../components/Faqs/Faqs";
 import WhatsAppFab from "../../components/WhatsAppFab/WhatsAppFab";
+import useSmoothScroll from "../../components/Eco/useSmoothScroll";
 
 const Home = () => {
+    useSmoothScroll();
+
     return (
         <div>
+            {/* Textura de grano de Ecosistema sobre toda la página */}
+            <div className="eco-grain" aria-hidden="true" />
             <Navbar />
             <Hero />
 

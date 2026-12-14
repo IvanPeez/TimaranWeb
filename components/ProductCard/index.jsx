@@ -1,23 +1,25 @@
 import React, { useState } from "react";
 import Modal from "../Modal/Modal";
-import { motion } from "framer-motion";
 import { FaWhatsapp } from "react-icons/fa";
 import { landingMessage, whatsappLink } from "../../utils/contacto";
+import { EcoCta, Reveal } from "../Eco/Eco";
 
+// Tarjeta de kit al estilo de los envases de Ecosistema: línea fina arriba,
+// imagen recta, nombre fino y la acción como texto dorado.
 const ProductCard = ({ name, imageFull, fullDescription, description, index = 0 }) => {
   const [modalOpen, setModalOpen] = useState(false);
+  const numero = String(index + 1).padStart(2, "0");
 
   return (
-    <motion.div
-      initial={{ opacity: 0, y: 30 }}
-      whileInView={{ opacity: 1, y: 0 }}
-      viewport={{ once: true }}
-      transition={{ delay: index * 0.08, duration: 0.5, ease: "easeOut" }}
-      className="group flex flex-col overflow-hidden rounded-2xl border border-white/[0.06] bg-ink-card text-left transition-colors duration-300 hover:border-champagne/40"
+    <Reveal
+      delay={index * 0.08}
+      className="eco-zoom flex flex-col gap-3 border-t border-eco-line pt-4 text-left"
     >
-      <div className="aspect-[4/3] w-full overflow-hidden">
+      <span className="eco-meta tabular-nums text-eco-gold">{numero}</span>
+
+      <div className="aspect-[4/5] w-full overflow-hidden bg-eco-bg2">
         <img
-          className="h-full w-full object-cover transition-transform duration-700 group-hover:scale-105"
+          className="h-full w-full object-cover"
           src={imageFull}
           alt={name}
           loading="lazy"
@@ -25,58 +27,56 @@ const ProductCard = ({ name, imageFull, fullDescription, description, index = 0 
         />
       </div>
 
-      <div className="flex flex-1 flex-col p-5">
-        <h3 className="font-titleAlt text-2xl italic text-white">{name}</h3>
-        <p className="mt-2 flex-1 text-sm leading-relaxed text-white/50">
-          {description}
-        </p>
+      <h3 className="eco-h3 mt-2 font-light text-eco-fg">{name}</h3>
+      <p className="flex-1 text-sm leading-relaxed text-eco-muted">{description}</p>
 
-        <button
-          type="button"
-          onClick={() => setModalOpen(true)}
-          className="mt-5 w-full rounded-lg border border-white/15 px-4 py-2.5 text-[11px] font-medium uppercase tracking-[0.12em] text-white/70 transition-colors hover:border-champagne hover:text-champagne"
-        >
-          Ver qué incluye
-        </button>
-      </div>
+      <EcoCta variant="text" onClick={() => setModalOpen(true)} className="self-start">
+        Ver contenido
+      </EcoCta>
 
       <Modal isOpen={modalOpen} onClose={() => setModalOpen(false)}>
-        <div className="flex flex-col justify-between gap-8 px-2 md:flex-row md:items-center">
-          <div className="md:w-1/2">
-            <img
-              className="h-[16rem] w-full rounded-lg object-cover md:h-[26rem]"
-              src={imageFull}
-              alt={name}
-            />
+        <div className="grid gap-8 text-left md:grid-cols-2 md:items-center">
+          <div className="aspect-[4/5] overflow-hidden bg-eco-bg2 md:aspect-auto md:h-[28rem]">
+            <img className="h-full w-full object-cover" src={imageFull} alt={name} />
           </div>
-          <div className="text-sm md:w-1/2">
-            <h2 className="mb-4 text-left font-titleAlt text-3xl italic">
-              {name}
-            </h2>
-            <p className="whitespace-pre-line text-left text-black/80">
-              {fullDescription}
-            </p>
 
-            <a
+          <div>
+            <p className="eco-meta text-eco-gold">Kit {numero}</p>
+            <h2 className="eco-h2 mt-3 text-eco-fg">{name}</h2>
+
+            <ul className="mt-6 border-t border-eco-line text-sm text-eco-fg/85">
+              {fullDescription
+                .split("\n")
+                .map((linea) => linea.trim())
+                .filter(Boolean)
+                .map((linea) => (
+                  <li key={linea} className="border-b border-eco-line py-2.5">
+                    {linea}
+                  </li>
+                ))}
+            </ul>
+
+            <EcoCta
               href={whatsappLink(
                 landingMessage(
-                  `Me interesa el *${name}*. ¿Me comparten precio y disponibilidad?`
+                  `Solicito información de precio y disponibilidad del *${name}*.`
                 )
               )}
               target="_blank"
               rel="noopener noreferrer"
-              className="mt-6 inline-flex items-center gap-2 rounded-xl bg-[#25D366] px-6 py-3 text-xs font-semibold uppercase tracking-[0.12em] text-white transition-opacity hover:opacity-90"
+              variant="solid"
+              icon={FaWhatsapp}
+              className="mt-8"
             >
-              <FaWhatsapp className="h-4 w-4" />
               Cotizar este kit
-            </a>
-            <span className="mt-3 flex justify-start text-xs text-gray-500">
-              Contactarás con uno de nuestros asesores
-            </span>
+            </EcoCta>
+            <p className="mt-3 text-xs text-eco-muted">
+              Te atenderá un asesor comercial.
+            </p>
           </div>
         </div>
       </Modal>
-    </motion.div>
+    </Reveal>
   );
 };
 

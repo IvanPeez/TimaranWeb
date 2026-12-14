@@ -1,13 +1,16 @@
-import React, { useEffect, useState } from "react";
-import { motion } from "framer-motion";
-import { Link } from "react-router-dom";
+import React, { useEffect, useRef, useState } from "react";
+import { motion, useReducedMotion } from "framer-motion";
 import { Link as ScrollLink } from "react-scroll";
-import { ArrowRight, ChevronDown } from "lucide-react";
+import { EASE_OUT, EcoCta, GoldRule, MaskLine, usePinnedCover } from "../Eco/Eco";
+import logoFull from "../../resources/SVG/logoFull.svg";
 import HeroVid from "../../resources/vid/hero-optimized.mp4";
 import HeroPoster from "../../resources/optimized/hero-poster.webp";
 
 const Hero = () => {
   const [cargarVideo, setCargarVideo] = useState(false);
+  const reducir = useReducedMotion();
+  const portadaRef = useRef(null);
+  const { mediaY, mediaScale, veil, contentOpacity } = usePinnedCover(portadaRef);
 
   useEffect(() => {
     const esEscritorio = window.matchMedia("(min-width: 768px)").matches;
@@ -27,10 +30,12 @@ const Hero = () => {
   }, []);
 
   return (
-    <div id="home" className="relative h-screen w-full bg-ink">
+    <div id="home" ref={portadaRef} className="relative isolate min-h-[100svh] w-full overflow-hidden bg-ink">
+      {/* Imagen y video: quedan fijos mientras la portada sale (ver usePinnedCover) */}
+      <motion.div aria-hidden="true" className="absolute inset-0 will-change-transform" style={{ y: mediaY, scale: mediaScale }}>
       <img
         src={HeroPoster}
-        fetchPriority="high"
+        fetchpriority="high"
         decoding="async"
         alt=""
         aria-hidden="true"
@@ -51,83 +56,90 @@ const Hero = () => {
           <source src={HeroVid} type="video/mp4" />
         </video>
       )}
+      </motion.div>
 
-      <div className="absolute inset-0 flex flex-col items-center justify-end bg-gradient-to-b from-ink/50 via-ink/40 to-ink px-6 pb-16 text-center md:items-start md:px-8 md:text-start">
-        <motion.p
-          initial={{ opacity: 0 }}
-          whileInView={{ opacity: 1 }}
-          transition={{ duration: 0.8, ease: "easeOut" }}
-          className="mb-4 text-[10px] uppercase tracking-[0.3em] text-champagne md:text-xs"
-        >
-          Insumos para perfumería fina · Cali, Colombia
-        </motion.p>
+      {/* Velo que apaga la portada a medida que se avanza */}
+      <motion.div aria-hidden="true" className="pointer-events-none absolute inset-0 z-[1] bg-ink" style={{ opacity: veil }} />
 
-        {/* Título principal */}
-        <motion.h1
-          initial={{ opacity: 0 }}
-          whileInView={{ opacity: 1 }}
-          transition={{ duration: 1, ease: "easeOut" }}
-          className="mb-4 font-titleAlt text-5xl font-extralight tracking-tighter text-white md:text-8xl"
-        >
-          Bienvenido a{" "}
-          <motion.span
-            initial={{ filter: "blur(10px)" }}
-            whileInView={{ filter: "blur(0px)" }}
-            transition={{ duration: 1, delay: 0.6, ease: "easeOut" }}
-            className="block text-6xl italic text-white md:text-9xl"
-          >
-            Distribuciones Timaran
-          </motion.span>
-        </motion.h1>
+      {/* Sombra de portada de Ecosistema: velo arriba y fundido a negro abajo. */}
+      <div
+        aria-hidden="true"
+        className="absolute inset-0"
+        style={{
+          background:
+            "linear-gradient(to top, var(--color-bg) 0%, var(--veil) 38%, transparent 72%), linear-gradient(to bottom, var(--veil) 0%, transparent 28%)",
+        }}
+      />
 
-        {/* Subtítulo */}
-        <motion.p
-          initial={{ y: -30, opacity: 0 }}
-          whileInView={{ y: 0, opacity: 1 }}
-          transition={{ duration: 0.8, delay: 1, ease: "easeOut" }}
-          className="mb-8 max-w-[46rem] text-base font-light text-white/85 md:text-2xl"
-        >
-          Esencias, envases y todo lo que necesitas para crear tu propia línea
-          de perfumería. Desde 120 gramos, con asesoría de principio a fin.
-        </motion.p>
-
-        {/* Acciones */}
+      <motion.div style={{ opacity: contentOpacity }} className="eco-container relative z-10 grid min-h-[100svh] grid-rows-[auto_1fr_auto_auto_auto] text-left">
+        {/* Fila superior: año y lema, como la portada de Ecosistema */}
         <motion.div
-          initial={{ y: 20, opacity: 0 }}
-          whileInView={{ y: 0, opacity: 1 }}
-          transition={{ duration: 0.6, delay: 1.3, ease: "easeOut" }}
-          className="flex w-full flex-col gap-3 sm:w-auto sm:flex-row sm:items-center"
+          initial={reducir ? false : { opacity: 0 }}
+          animate={{ opacity: 1 }}
+          transition={{ duration: 1, delay: 0.9, ease: EASE_OUT }}
+          className="eco-meta flex justify-end pt-24 text-eco-fg/80 sm:justify-between"
         >
-          <Link
-            to="/esencias"
-            className="flex items-center justify-center gap-2 rounded-xl bg-champagne px-7 py-3.5 text-sm font-semibold uppercase tracking-[0.14em] text-ink transition-colors duration-300 hover:bg-champagne-light"
-          >
-            Ver esencias
-            <ArrowRight className="h-4 w-4" />
-          </Link>
-
-          <Link
-            to="/envases"
-            className="flex items-center justify-center rounded-xl border border-white/30 px-7 py-3.5 text-sm font-medium uppercase tracking-[0.14em] text-white backdrop-blur-sm transition-colors duration-300 hover:border-champagne hover:text-champagne"
-          >
-            Insumos y envases
-          </Link>
-          {/* Sin botón de WhatsApp aquí: la barra ya muestra "Cotizar" y en
-              móvil aparece el botón flotante. */}
+          <span className="hidden sm:inline">Cali · Colombia</span>
+          <span className="tracking-[0.4em]">Consume más esencia</span>
         </motion.div>
-      </div>
 
-      {/* Indicador de scroll */}
+        <h1 className="row-start-3 grid text-eco-fg" style={{ fontSize: "clamp(2.75rem, min(12.5vw, 22svh), 13rem)", fontWeight: 400, letterSpacing: "var(--tracking-hero)", lineHeight: 0.9 }}>
+          <span className="sr-only">Distribuciones Timaran</span>
+          <MaskLine className="pb-[0.06em]" delay={0.15}>
+            <span aria-hidden="true">Distribuciones</span>
+          </MaskLine>
+          <GoldRule className="mb-4 mt-3 w-full" delay={0.6} />
+          <MaskLine className="justify-self-end pb-[0.06em]" delay={0.3}>
+            <span aria-hidden="true">Timaran</span>
+          </MaskLine>
+        </h1>
+
+        <motion.p
+          initial={reducir ? false : { opacity: 0, y: 40 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.9, delay: 0.8, ease: EASE_OUT }}
+          className="eco-body row-start-4 mt-6 max-w-[46ch] text-eco-fg/90"
+        >
+          Insumos para perfumería fina: esencias, envases y todo lo que necesitas
+          para crear tu propia línea. Desde 120 gramos, con asesoría de
+          principio a fin.
+        </motion.p>
+
+        {/* Fila inferior: logo y acciones */}
+        <motion.div
+          initial={reducir ? false : { opacity: 0 }}
+          animate={{ opacity: 1 }}
+          transition={{ duration: 1, delay: 1.1, ease: EASE_OUT }}
+          className="row-start-5 flex flex-col gap-6 pb-[max(1.5rem,env(safe-area-inset-bottom))] pt-10 sm:flex-row sm:items-center sm:justify-between"
+        >
+          <img src={logoFull} alt="" aria-hidden="true" className="hidden h-auto w-28 sm:block" />
+
+          <div className="flex flex-col gap-3 sm:flex-row sm:items-center">
+            <EcoCta to="/esencias" variant="solid" size="lg">
+              Ver esencias
+            </EcoCta>
+            <EcoCta to="/envases" variant="line" size="lg">
+              Insumos y envases
+            </EcoCta>
+            {/* Sin botón de WhatsApp aquí: la barra ya muestra "Cotizar" y en
+                móvil aparece el botón flotante. */}
+          </div>
+        </motion.div>
+      </motion.div>
+
+      {/* Indicador de scroll: se apaga con el resto de la portada */}
+      <motion.div style={{ opacity: contentOpacity }} className="relative z-10">
       <ScrollLink
         to="products"
         smooth={true}
         duration={500}
         offset={-70}
-        className="absolute bottom-4 left-1/2 hidden -translate-x-1/2 cursor-pointer text-white/50 transition-colors hover:text-champagne md:block"
+        className="eco-meta absolute bottom-6 left-1/2 hidden -translate-x-1/2 cursor-pointer text-eco-fg/50 transition-colors hover:text-eco-gold lg:block"
         aria-label="Ver productos"
       >
-        <ChevronDown className="h-6 w-6 animate-bounce" />
+        Explorar
       </ScrollLink>
+      </motion.div>
     </div>
   );
 };

@@ -11,7 +11,7 @@ export const WHATSAPP_DISPLAY =
 export const whatsappLink = (message) =>
   `https://wa.me/${WHATSAPP_PHONE}?text=${encodeURIComponent(message)}`;
 
-export const SALUDO = "Hola Distribuciones Timarán 👋";
+export const SALUDO = "Buen día, Distribuciones Timarán.";
 
 // Toda salida a WhatsApp llega con la misma plantilla de cotización, así el
 // pedido entra ya estructurado y el asesor no tiene que reconstruirlo.
@@ -36,7 +36,7 @@ const bloque = (titulo, items, ejemplo) => {
   const visibles = items.slice(0, MAX_LINEAS).map((i) => `${i}`);
   const restantes = items.length - visibles.length;
   if (restantes > 0) {
-    visibles.push(`(+ ${restantes} más, te los detallo por aquí)`);
+    visibles.push(`(+ ${restantes} referencias adicionales, que detallo en este chat)`);
   }
 
   return `*${titulo}*\n${visibles.join("\n")}`;
@@ -60,7 +60,7 @@ export const plantillaCotizacion = ({
 
   return [
     SALUDO,
-    "Quiero solicitar una cotización:",
+    "Solicito una cotización de los siguientes productos:",
     "",
     cuerpo,
     "",

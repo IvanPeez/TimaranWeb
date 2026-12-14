@@ -7,7 +7,7 @@
 }
 
 ::-webkit-scrollbar-track {
-  background: #0a0a0b;
+  background: #0a0a0a;
 }
 
 ::-webkit-scrollbar-thumb {
@@ -27,5 +27,5 @@
    el plugin tailwind-scrollbar. */
 html {
   scrollbar-width: thin;
-  scrollbar-color: #26262b #0a0a0b;
+  scrollbar-color: #26262b #0a0a0a;
 }

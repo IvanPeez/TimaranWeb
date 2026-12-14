@@ -1,5 +1,5 @@
 import React, { useEffect } from "react";
-import { Check, Droplets, Plus, ShieldCheck, Truck, X } from "lucide-react";
+import { Check, Plus, X } from "lucide-react";
 import { FaWhatsapp } from "react-icons/fa";
 import { AccionesImagen } from "./AccionesImagen";
 import { DocumentosTecnicos } from "./DocumentosTecnicos";
@@ -16,9 +16,9 @@ import {
 } from "./catalogUtils";
 
 const BENEFICIOS = [
-  { icon: Droplets, text: "Alta concentración y fijación prolongada" },
-  { icon: ShieldCheck, text: "Calidad constante lote a lote" },
-  { icon: Truck, text: "Envíos a todo el país" },
+  { text: "Alta concentración y fijación prolongada" },
+  { text: "Calidad constante lote a lote" },
+  { text: "Envíos a todo el país" },
 ];
 
 export function PerfumeModal({ perfume, onClose, isSelected, onToggleSelect }) {
@@ -45,157 +45,120 @@ export function PerfumeModal({ perfume, onClose, isSelected, onToggleSelect }) {
     (tag) => tag && tag !== "Desconocido"
   );
 
+  // Ficha "de un vistazo": tamaño fijo acotado al alto de la pantalla y todo
+  // el contenido condensado en una columna sin scroll. El scroll interno solo
+  // queda como red de seguridad en pantallas muy bajas.
   return (
     <div
-      className="fixed inset-0 z-[70] flex items-end justify-center p-0 sm:items-center sm:p-4"
+      className="fixed inset-0 z-[70] flex items-end justify-center sm:items-center sm:p-6"
       role="dialog"
       aria-modal="true"
       aria-label={perfume.newName}
     >
-      <div
-        className="fixed inset-0 bg-black/80 backdrop-blur-sm"
-        onClick={onClose}
-      />
+      <div className="fixed inset-0 bg-black/80 backdrop-blur-sm" onClick={onClose} />
 
-      <div className="relative flex max-h-[92vh] w-full max-w-5xl flex-col overflow-hidden rounded-t-3xl border border-white/10 bg-ink-soft shadow-2xl shadow-black/80 sm:rounded-3xl">
+      <div className="relative grid h-[100svh] w-full grid-rows-[minmax(0,30svh)_minmax(0,1fr)] [@media(max-height:700px)]:grid-rows-[minmax(0,22svh)_minmax(0,1fr)] overflow-hidden rounded-t-2xl border border-eco-line bg-eco-bg2 animate-fade-up sm:rounded-2xl sm:h-[min(40rem,90svh)] sm:w-auto sm:max-w-[min(64rem,96vw)] sm:grid-cols-[auto_minmax(22rem,34rem)] sm:grid-rows-1">
         <button
           type="button"
           onClick={onClose}
           aria-label="Cerrar"
-          className="absolute right-4 top-4 z-20 flex h-9 w-9 items-center justify-center rounded-full border border-white/15 bg-black/50 text-white backdrop-blur-md transition-colors hover:border-champagne hover:text-champagne"
+          className="absolute right-3 top-3 z-20 flex h-8 w-8 items-center justify-center rounded-full border border-white/15 bg-black/40 text-eco-fg/85 backdrop-blur-md transition-colors hover:border-eco-gold hover:text-eco-gold"
         >
           <X className="h-4 w-4" />
         </button>
 
-        <div className="grid flex-1 grid-cols-1 overflow-y-auto md:grid-cols-2">
-          {/* Imagen */}
-          <div className="relative h-64 w-full overflow-hidden bg-ink md:h-full md:min-h-[34rem]">
-            <img
-              src={pictureOf(perfume)}
-              onError={handleImageError}
-              alt={perfume.newName}
-              className="h-full w-full object-cover"
-            />
-            {/* `pointer-events-none`: el degradado es decoración y estaba
-                tapando la foto, así que el clic derecho caía sobre él y el
-                menú del navegador se quedaba sin "Copiar imagen". */}
-            <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-ink-soft via-transparent to-transparent md:bg-gradient-to-r md:from-transparent md:to-ink-soft" />
-            {esNovedad(perfume) && (
-              <span className="absolute left-4 top-4 rounded-full bg-champagne px-3 py-1 text-[10px] font-semibold uppercase tracking-[0.16em] text-ink">
-                Novedad
-              </span>
+        {/* Imagen */}
+        <div className="relative min-h-0 overflow-hidden bg-ink sm:aspect-[9/16] sm:h-full">
+          <img
+            src={pictureOf(perfume)}
+            onError={handleImageError}
+            alt={perfume.newName}
+            className="h-full w-full object-cover"
+          />
+          {esNovedad(perfume) && (
+            <span className="absolute left-3 top-3 rounded-full bg-eco-gold px-2.5 py-0.5 text-[10px] font-semibold uppercase tracking-[0.16em] text-ink">
+              Novedad
+            </span>
+          )}
+        </div>
+
+        {/* Detalle */}
+        <div className="flex min-h-0 flex-col gap-3 overflow-y-auto overscroll-contain px-5 py-4 text-left sm:gap-5 sm:p-8">
+          <div className="pr-8">
+            <p className="eco-meta text-eco-gold">Esencia de autor</p>
+            <h2 className="mt-2 text-[clamp(1.75rem,3.4vw,3rem)] font-light leading-none tracking-[-0.03em] text-eco-fg">
+              {perfume.newName}
+            </h2>
+            <p className="mt-2 text-sm text-eco-muted">
+              Inspirada en <span className="text-eco-fg/85">{inspiredBy(perfume.name)}</span>
+            </p>
+            {tags.length > 0 && (
+              <p className="mt-2 text-[11px] uppercase tracking-[0.16em] text-eco-fg/60">
+                {tags.join(" · ")}
+              </p>
             )}
           </div>
 
-          {/* Detalle */}
-          <div className="flex flex-col gap-6 p-6 text-left sm:p-8">
-            <div>
-              <p className="text-[11px] uppercase tracking-[0.28em] text-champagne/80">
-                Esencia de autor
-              </p>
-              <h2 className="mt-2 font-titleAlt text-4xl italic leading-none text-white sm:text-5xl">
-                {perfume.newName}
-              </h2>
-              <p className="mt-3 text-sm text-white/50">
-                Inspirada en{" "}
-                <span className="text-white/80">{inspiredBy(perfume.name)}</span>
-              </p>
-            </div>
-
-            <div className="flex flex-wrap gap-2">
-              {tags.map((tag) => (
+          <div className="border-t border-eco-line pt-3 sm:pt-4">
+            <h3 className="eco-meta text-eco-muted">Presentaciones</h3>
+            <div className="mt-2 flex flex-wrap gap-1.5">
+              {PRESENTACIONES.map((item) => (
                 <span
-                  key={tag}
-                  className="rounded-full border border-white/10 bg-white/[0.04] px-3 py-1 text-xs text-white/70"
+                  key={item.label}
+                  title={item.note}
+                  className={`rounded-full border px-2.5 py-1 text-xs tabular-nums ${
+                    item.note ? "border-eco-gold/40 text-eco-gold" : "border-eco-line text-eco-fg/80"
+                  }`}
                 >
-                  {tag}
+                  {item.label}
                 </span>
               ))}
             </div>
+            <p className="mt-2 text-[11px] leading-snug text-eco-muted">
+              El precio por gramo disminuye a mayor volumen.
+            </p>
+          </div>
 
-            {/* La foto es lo que el vendedor le manda al cliente, así que va
-                arriba: sin esto tocaba clic derecho sobre la imagen, que en
-                celular no existe. */}
-            {tieneFoto(perfume) && (
-              <AccionesImagen perfume={perfume} url={pictureOf(perfume)} />
-            )}
+          <DocumentosTecnicos perfume={perfume} />
 
-            {/* Presentaciones (sin precios) */}
+          {tieneFoto(perfume) && (
             <div>
-              <h3 className="text-xs uppercase tracking-[0.22em] text-white/60">
-                Presentaciones disponibles
-              </h3>
-              <div className="mt-3 flex flex-wrap gap-2">
-                {PRESENTACIONES.map((item) => (
-                  <span
-                    key={item.label}
-                    className="rounded-lg border border-white/10 bg-white/[0.03] px-3 py-2 text-sm text-white/85"
-                  >
-                    {item.label}
-                    {item.note && (
-                      <span className="ml-2 text-[10px] uppercase tracking-[0.1em] text-champagne/70">
-                        {item.note}
-                      </span>
-                    )}
-                  </span>
-                ))}
+              <h3 className="eco-meta text-eco-muted">Imagen para el cliente</h3>
+              <div className="mt-2">
+                <AccionesImagen perfume={perfume} url={pictureOf(perfume)} variante="compacta" />
               </div>
-              <p className="mt-3 text-xs text-white/45">
-                El precio por gramo mejora a mayor cantidad. Escríbenos y un
-                asesor te arma la cotización a tu medida.
-              </p>
             </div>
+          )}
 
-            <DocumentosTecnicos perfume={perfume} />
-
-            {/* Beneficios */}
-            <ul className="grid gap-2 border-t border-white/[0.07] pt-5">
-              {BENEFICIOS.map(({ icon: Icon, text }) => (
-                <li
-                  key={text}
-                  className="flex items-center gap-3 text-sm text-white/70"
-                >
-                  <Icon className="h-4 w-4 shrink-0 text-champagne" />
-                  {text}
-                </li>
-              ))}
-            </ul>
-
-            {/* CTA */}
-            <div className="flex flex-col gap-3 sm:flex-row">
+          {/* Acciones: discretas, al pie */}
+          <div className="mt-auto border-t border-eco-line pt-3 sm:pt-4">
+            <div className="flex flex-wrap items-center gap-x-6 gap-y-3">
               <a
                 href={whatsappLink(singleQuoteMessage(perfume))}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="flex flex-1 items-center justify-center gap-2 rounded-xl bg-champagne px-6 py-3 text-sm font-semibold uppercase tracking-[0.14em] text-ink transition-colors duration-300 hover:bg-champagne-light"
+                className="inline-flex items-center gap-2 rounded-full border border-eco-gold/50 px-4 py-2 text-[11px] font-medium uppercase tracking-[0.18em] text-eco-gold transition-colors hover:border-eco-gold hover:bg-eco-gold hover:text-ink"
               >
-                <FaWhatsapp className="h-4 w-4" />
-                Pedir precio
+                <FaWhatsapp className="h-3.5 w-3.5" />
+                Solicitar precio
               </a>
               <button
                 type="button"
                 onClick={onToggleSelect}
-                className={`flex items-center justify-center gap-2 rounded-xl border px-6 py-3 text-sm font-medium uppercase tracking-[0.14em] transition-colors duration-300 ${
-                  isSelected
-                    ? "border-champagne/60 bg-champagne/10 text-champagne"
-                    : "border-white/20 text-white/80 hover:border-champagne hover:text-champagne"
+                aria-pressed={isSelected}
+                className={`inline-flex items-center gap-1.5 text-xs transition-colors ${
+                  isSelected ? "text-eco-gold" : "text-eco-fg/70 hover:text-eco-gold"
                 }`}
               >
-                {isSelected ? (
-                  <>
-                    <Check className="h-4 w-4" /> En mi selección
-                  </>
-                ) : (
-                  <>
-                    <Plus className="h-4 w-4" /> Agregar
-                  </>
-                )}
+                {isSelected ? <Check className="h-3.5 w-3.5" /> : <Plus className="h-3.5 w-3.5" />}
+                {isSelected ? "En mi selección" : "Agregar a la selección"}
               </button>
             </div>
 
-            <p className="text-xs leading-relaxed text-white/55">
-              {DISCLAIMER}
+            <p className="mt-3 hidden text-[11px] text-eco-fg/55 sm:block">
+              {BENEFICIOS.map(({ text }) => text).join(" · ")}
             </p>
+            <p className="mt-2.5 text-[10px] leading-snug text-eco-muted sm:mt-1.5">{DISCLAIMER}</p>
           </div>
         </div>
       </div>

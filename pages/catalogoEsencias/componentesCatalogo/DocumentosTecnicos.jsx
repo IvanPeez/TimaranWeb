@@ -23,24 +23,26 @@ export function DocumentosTecnicos({ perfume }) {
   const docs = documentos[perfume.id];
   const disponibles = docs ? TIPOS.filter(({ clave }) => docs[clave]) : [];
 
+  // Fila de enlaces discretos: la ficha debe leerse sin scroll.
+  const enlace =
+    "flex items-center gap-1.5 text-xs text-eco-fg/70 transition-colors hover:text-eco-gold";
+
   return (
     <div>
-      <h3 className="text-xs uppercase tracking-[0.22em] text-white/60">
-        Documentación
-      </h3>
+      <h3 className="eco-meta text-eco-muted">Documentación</h3>
 
       {disponibles.length > 0 ? (
-        <div className="mt-3 grid gap-2 sm:grid-cols-3">
+        <div className="mt-2 flex flex-wrap gap-x-5 gap-y-1">
           {disponibles.map(({ clave, titulo, archivo }) => (
             <a
               key={clave}
               href={docs[clave]}
               download={nombreArchivo(perfume, archivo)}
-              className="group flex items-center gap-2 rounded-lg border border-white/10 bg-white/[0.03] px-3 py-2.5 text-sm text-white/85 transition-colors hover:border-champagne/60 hover:text-champagne"
+              className={enlace}
             >
-              <FileText className="h-4 w-4 shrink-0 text-champagne/80" />
-              <span className="flex-1 leading-tight">{titulo}</span>
-              <Download className="h-3.5 w-3.5 shrink-0 text-white/40 transition-colors group-hover:text-champagne" />
+              <FileText className="h-3.5 w-3.5 text-eco-gold/80" />
+              {titulo}
+              <Download className="h-3 w-3 text-eco-muted" />
             </a>
           ))}
         </div>
@@ -49,10 +51,10 @@ export function DocumentosTecnicos({ perfume }) {
           href={whatsappLink(mensajeSolicitud(perfume))}
           target="_blank"
           rel="noopener noreferrer"
-          className="mt-3 inline-flex items-center gap-2 rounded-lg border border-white/10 bg-white/[0.03] px-3 py-2.5 text-sm text-white/75 transition-colors hover:border-champagne/60 hover:text-champagne"
+          className={`mt-2 ${enlace}`}
         >
-          <FaWhatsapp className="h-4 w-4" />
-          Solicitar fichas por WhatsApp
+          <FaWhatsapp className="h-3.5 w-3.5" />
+          Solicitar fichas técnicas por WhatsApp
         </a>
       )}
     </div>

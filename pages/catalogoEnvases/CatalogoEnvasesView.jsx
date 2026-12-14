@@ -40,7 +40,7 @@ const CatalogoEnvasesView = () => {
               {/* "Cotizar" ya está en la barra (CatalogHeader), con el mismo mensaje. */}
               <Link
                 to="/esencias"
-                className="rounded-lg border border-white/15 px-4 py-2 text-xs uppercase tracking-[0.12em] text-white/70 transition-colors hover:border-champagne hover:text-champagne"
+                className="border border-white/15 px-4 py-2 text-xs uppercase tracking-[0.12em] text-white/70 transition-colors hover:border-champagne hover:text-champagne"
               >
                 Ver esencias
               </Link>

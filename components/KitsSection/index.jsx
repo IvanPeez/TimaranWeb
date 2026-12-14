@@ -1,10 +1,10 @@
-import React from "react";
-import { Link } from "react-router-dom";
+import React, { useRef } from "react";
 import { motion } from "framer-motion";
 import { FaWhatsapp } from "react-icons/fa";
 import SectionContent from "../SectionContent/SectionContent";
 import ProductCard from "../ProductCard";
 import { landingMessage, whatsappLink } from "../../utils/contacto";
+import { EcoCta, GoldRule, Reveal, usePinnedCover } from "../Eco/Eco";
 import Kit1Image from "../../resources/optimized/kit-1.webp";
 import Kit2Image from "../../resources/optimized/kit-2.webp";
 import Kit3Image from "../../resources/optimized/kit-3.webp";
@@ -18,7 +18,7 @@ const KitsSection = () => {
       id: 1,
       name: "Kit Esencial",
       imageFull: Kit1Image,
-      description: "Lo básico para iniciar en el mundo de la perfumería.",
+      description: "Los insumos esenciales para iniciar en la perfumería.",
       fullDescription: `5L de alcohol extra neutro 96%.
           500gr de Fijador.
           12 Esencias por 120gr C/U.
@@ -75,77 +75,82 @@ const KitsSection = () => {
     },
   ];
 
+  const portadaRef = useRef(null);
+  const { mediaY, mediaScale, veil, contentOpacity } = usePinnedCover(portadaRef);
+
   return (
     <SectionContent className="bg-ink">
-      {/* Portada de la sección. Sin clip-path animado: recortaba el bloque
-          entero (texto incluido) mientras se hacía scroll. */}
-      <div className="relative h-[60vh] overflow-hidden md:h-[75vh]">
-        <img
+      {/* Portada de capítulo, como en Ecosistema: imagen a sangre, velo y
+          título grande abajo a la izquierda. */}
+      <div ref={portadaRef} className="relative isolate min-h-[85svh] overflow-hidden">
+        <motion.img
           src={kitsImage}
           alt=""
           loading="lazy"
           decoding="async"
-          className="absolute inset-0 h-full w-full object-cover"
+          style={{ y: mediaY, scale: mediaScale }}
+          className="absolute inset-0 h-full w-full object-cover will-change-transform"
         />
-        <div className="absolute inset-0 bg-gradient-to-b from-ink/40 via-ink/50 to-ink" />
+        <motion.div aria-hidden="true" className="pointer-events-none absolute inset-0 z-[1] bg-ink" style={{ opacity: veil }} />
+        <div
+          aria-hidden="true"
+          className="absolute inset-0"
+          style={{
+            background:
+              "linear-gradient(to top, var(--color-bg) 0%, var(--veil) 35%, transparent 70%), linear-gradient(to bottom, var(--veil) 0%, transparent 25%)",
+          }}
+        />
 
-        <motion.div
-          initial={{ y: 30, opacity: 0 }}
-          whileInView={{ y: 0, opacity: 1 }}
-          viewport={{ once: true }}
-          transition={{ duration: 0.6, ease: "easeOut" }}
-          className="relative z-10 flex h-full flex-col items-center justify-center px-6 text-center"
-        >
-          <p className="text-[11px] uppercase tracking-[0.3em] text-champagne">
-            Para empezar de cero
-          </p>
-          <h2 className="mt-4 font-titleAlt text-5xl font-light italic tracking-tight text-white lg:text-7xl">
-            Kits de Emprendimiento
-          </h2>
-          <p className="mt-5 max-w-xl text-sm text-white/60 lg:text-base">
-            Todo lo necesario para producir desde el primer día: esencias,
-            alcohol, fijador, envases y herramientas.
-          </p>
+        <motion.div style={{ opacity: contentOpacity }} className="eco-container relative z-10 flex min-h-[85svh] flex-col justify-end pb-16 text-left">
+          <Reveal as="p" className="eco-meta text-eco-gold">
+            03 <span className="text-eco-muted">—</span> Para nuevos emprendimientos
+          </Reveal>
+          <Reveal as="h2" delay={0.08} className="eco-h1 mt-4 max-w-[12ch] text-eco-fg">
+            Kits de emprendimiento
+          </Reveal>
+          <GoldRule inView delay={0.2} className="mt-8 w-full" />
+          <div className="mt-6 flex flex-col gap-8 lg:flex-row lg:items-end lg:justify-between">
+            <Reveal as="p" delay={0.16} className="eco-body max-w-[46ch] text-eco-fg/90">
+              Todo lo necesario para producir desde el primer día: esencias,
+              alcohol, fijador, envases y herramientas.
+            </Reveal>
 
-          <div className="mt-8 flex flex-col items-center gap-3 sm:flex-row">
-            <a
-              href={whatsappLink(
-                landingMessage(
-                  "Quiero información sobre los kits de emprendimiento para montar mi línea de perfumería."
-                )
-              )}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="flex items-center gap-2 rounded-xl bg-champagne px-7 py-3.5 text-sm font-semibold uppercase tracking-[0.14em] text-ink transition-colors duration-300 hover:bg-champagne-light"
-            >
-              <FaWhatsapp className="h-4 w-4" />
-              Solicitar asesoría
-            </a>
-            <Link
-              to="/esencias"
-              className="rounded-xl border border-white/30 px-7 py-3.5 text-sm font-medium uppercase tracking-[0.14em] text-white transition-colors duration-300 hover:border-champagne hover:text-champagne"
-            >
-              Ver esencias
-            </Link>
+            <Reveal delay={0.24} className="flex flex-col gap-3 sm:flex-row">
+              <EcoCta
+                href={whatsappLink(
+                  landingMessage(
+                    "Solicito información sobre los kits de emprendimiento para iniciar mi línea de perfumería."
+                  )
+                )}
+                target="_blank"
+                rel="noopener noreferrer"
+                variant="solid"
+                size="lg"
+                icon={FaWhatsapp}
+              >
+                Solicitar asesoría
+              </EcoCta>
+              <EcoCta to="/esencias" variant="line" size="lg">
+                Ver esencias
+              </EcoCta>
+            </Reveal>
           </div>
         </motion.div>
       </div>
 
       {/* Los 4 kits con su contenido real */}
-      <div className="px-4 pb-20 sm:px-6">
-        <div className="mx-auto max-w-6xl">
-          <div className="grid grid-cols-2 gap-4 sm:gap-5 lg:grid-cols-4">
-            {products.map((product, index) => (
-              <ProductCard
-                key={product.id}
-                index={index}
-                name={product.name}
-                imageFull={product.imageFull}
-                description={product.description}
-                fullDescription={product.fullDescription}
-              />
-            ))}
-          </div>
+      <div className="eco-container pb-24 pt-12">
+        <div className="grid grid-cols-1 gap-x-6 gap-y-12 sm:grid-cols-2 lg:grid-cols-4">
+          {products.map((product, index) => (
+            <ProductCard
+              key={product.id}
+              index={index}
+              name={product.name}
+              imageFull={product.imageFull}
+              description={product.description}
+              fullDescription={product.fullDescription}
+            />
+          ))}
         </div>
       </div>
     </SectionContent>

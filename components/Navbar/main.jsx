@@ -11,6 +11,7 @@ import {
   FaWhatsapp,
 } from "react-icons/fa";
 import { advisorMessage, whatsappLink } from "../../utils/contacto";
+import { EcoCta } from "../Eco/Eco";
 
 // Las dos puertas de entrada al catálogo, tal como se ven en el menú "Productos".
 const PRODUCTOS = [
@@ -116,25 +117,25 @@ const Navbar = () => {
     <nav
       className={`fixed z-50 w-full text-white transition-all duration-300 ${
         isScrolled || isProductsOpen
-          ? "border-b border-white/10 bg-ink/90 backdrop-blur-xl"
-          : "bg-gradient-to-b from-black/60 to-transparent"
+          ? "border-b border-eco-line bg-ink/90 backdrop-blur-xl"
+          : "border-b border-transparent bg-gradient-to-b from-black/60 to-transparent"
       }`}
     >
-      <div className="mx-auto px-4 sm:px-6 lg:px-8">
+      <div className="eco-container">
         <div className="flex h-16 items-center justify-between">
-          <Link to="/" onClick={closeAll} aria-label="Inicio">
-            <img src={logoNav} alt="Distribuciones Timarán" className="h-10 w-auto" />
+          <Link to="/" onClick={closeAll} aria-label="Inicio" className="shrink-0">
+            <img src={logoNav} alt="Distribuciones Timarán" className="h-10 w-auto shrink-0" />
           </Link>
 
           {/* Menú desktop */}
-          <ul className="hidden items-center gap-8 md:flex">
+          <ul className="hidden items-center gap-6 lg:flex xl:gap-8">
             <li>
               <ScrollLink
                 to="home"
                 smooth={true}
                 duration={500}
                 offset={-70}
-                className="cursor-pointer text-sm transition-colors hover:text-champagne"
+                className="eco-meta eco-link cursor-pointer text-eco-fg/75"
               >
                 Inicio
               </ScrollLink>
@@ -147,8 +148,8 @@ const Navbar = () => {
                 onClick={() => setIsProductsOpen((prev) => !prev)}
                 aria-expanded={isProductsOpen}
                 aria-haspopup="true"
-                className={`flex items-center gap-1.5 text-sm transition-colors ${
-                  isProductsOpen ? "text-champagne" : "hover:text-champagne"
+                className={`eco-meta flex items-center gap-1.5 transition-colors ${
+                  isProductsOpen ? "text-eco-gold" : "text-eco-fg/75 hover:text-eco-fg"
                 }`}
               >
                 Productos
@@ -160,18 +161,18 @@ const Navbar = () => {
               </button>
 
               {isProductsOpen && (
-                <div className="absolute left-1/2 top-full z-50 mt-4 w-80 -translate-x-1/2 overflow-hidden rounded-2xl border border-white/10 bg-ink-card/95 shadow-2xl shadow-black/60 backdrop-blur-xl">
+                <div className="absolute left-1/2 top-full z-50 mt-5 w-80 -translate-x-1/2 overflow-hidden border border-eco-line bg-eco-bg2/95 p-2 shadow-2xl shadow-black/60 backdrop-blur-xl">
                   {PRODUCTOS.map((producto) => (
                     <Link
                       key={producto.to}
                       to={producto.to}
                       onClick={closeAll}
-                      className="group block border-b border-white/[0.06] px-5 py-4 text-left transition-colors last:border-b-0 hover:bg-white/[0.05]"
+                      className="group block border-b border-eco-line px-4 py-4 text-left transition-colors last:border-b-0 hover:bg-white/[0.04]"
                     >
-                      <span className="block font-titleAlt text-xl italic text-white transition-colors group-hover:text-champagne">
+                      <span className="eco-h3 block font-light text-eco-fg transition-colors group-hover:text-eco-gold">
                         {producto.titulo}
                       </span>
-                      <span className="mt-1 block text-xs leading-relaxed text-white/45">
+                      <span className="mt-1.5 block text-xs leading-relaxed text-eco-muted">
                         {producto.descripcion}
                       </span>
                     </Link>
@@ -183,7 +184,7 @@ const Navbar = () => {
             <li>
               <a
                 href={NOVEDADES}
-                className="text-sm transition-colors hover:text-champagne"
+                className="eco-meta eco-link text-eco-fg/75"
               >
                 Novedades
               </a>
@@ -192,7 +193,7 @@ const Navbar = () => {
             <li>
               <a
                 href={ECOSISTEMA}
-                className="text-sm transition-colors hover:text-champagne"
+                className="eco-meta eco-link text-eco-fg/75"
               >
                 Ecosistema
               </a>
@@ -205,7 +206,7 @@ const Navbar = () => {
                   smooth={true}
                   duration={500}
                   offset={-70}
-                  className="cursor-pointer text-sm transition-colors hover:text-champagne"
+                  className="eco-meta eco-link cursor-pointer text-eco-fg/75"
                 >
                   {seccion.label}
                 </ScrollLink>
@@ -214,7 +215,8 @@ const Navbar = () => {
           </ul>
 
           {/* Redes + CTA desktop */}
-          <div className="hidden items-center gap-5 md:flex">
+          <div className="hidden items-center gap-5 lg:flex">
+            <div className="hidden items-center gap-5 xl:flex">
             {REDES.map(({ href, icon: Icon, label }) => (
               <a
                 key={label}
@@ -222,20 +224,22 @@ const Navbar = () => {
                 target="_blank"
                 rel="noopener noreferrer"
                 aria-label={label}
-                className="text-white transition-colors duration-300 hover:text-champagne"
+                className="text-eco-fg/75 transition-colors duration-300 hover:text-eco-gold"
               >
-                <Icon size={18} />
+                <Icon size={16} />
               </a>
             ))}
-            <a
+            </div>
+            <EcoCta
               href={whatsappLink(advisorMessage())}
               target="_blank"
               rel="noopener noreferrer"
-              className="flex items-center gap-2 rounded-full bg-champagne px-4 py-2 text-xs font-semibold uppercase tracking-[0.12em] text-ink transition-colors hover:bg-champagne-light"
+              icon={FaWhatsapp}
+              arrow={false}
+              className="!min-h-10 !px-4"
             >
-              <FaWhatsapp size={14} />
               Cotizar
-            </a>
+            </EcoCta>
           </div>
 
           {/* Botón de menú móvil */}
@@ -243,9 +247,9 @@ const Navbar = () => {
             type="button"
             onClick={() => setIsSidebarOpen(true)}
             aria-label="Abrir menú"
-            className="text-white md:hidden"
+            className="flex h-10 w-10 items-center justify-center border border-eco-line text-eco-fg lg:hidden"
           >
-            <Menu className="h-6 w-6" />
+            <Menu className="h-5 w-5" />
           </button>
         </div>
       </div>
@@ -255,42 +259,43 @@ const Navbar = () => {
           descendientes fixed, dejando el drawer encerrado en sus 64px. */}
       {createPortal(
         <div
-          className={`fixed inset-0 z-50 md:hidden ${
+          data-lenis-prevent
+          className={`fixed inset-0 z-50 lg:hidden ${
             isSidebarOpen ? "pointer-events-auto" : "pointer-events-none"
           }`}
         >
           <div
             onClick={closeAll}
-            className={`absolute inset-0 bg-black/70 transition-opacity duration-300 ${
+            className={`absolute inset-0 bg-black/75 transition-opacity duration-300 ${
               isSidebarOpen ? "opacity-100" : "opacity-0"
             }`}
           />
 
           <div
-            className={`absolute inset-y-0 left-0 flex w-80 max-w-[85vw] flex-col bg-ink transition-transform duration-300 ease-out ${
+            className={`absolute inset-y-0 left-0 flex w-80 max-w-[85vw] flex-col border-r border-eco-line bg-ink transition-transform duration-300 ease-out ${
               isSidebarOpen ? "translate-x-0" : "-translate-x-full"
             }`}
           >
-            <div className="flex items-center justify-between border-b border-white/10 px-5 py-4">
+            <div className="flex items-center justify-between border-b border-eco-line px-5 py-4">
               <img src={logoNav} alt="Distribuciones Timarán" className="h-8 w-auto" />
               <button
                 type="button"
                 onClick={closeAll}
                 aria-label="Cerrar menú"
-                className="flex h-9 w-9 items-center justify-center rounded-full border border-white/10 text-white/70"
+                className="flex h-10 w-10 items-center justify-center border border-eco-line text-eco-fg/80"
               >
                 <X className="h-4 w-4" />
               </button>
             </div>
 
-            <nav className="flex-1 overflow-y-auto overscroll-contain px-5 py-6">
+            <nav className="flex-1 overflow-y-auto overscroll-contain px-5 py-4">
               <ScrollLink
                 to="home"
                 smooth={true}
                 duration={500}
                 offset={-70}
                 onClick={closeAll}
-                className="block cursor-pointer py-3 text-lg text-white"
+                className="eco-h3 block cursor-pointer border-b border-eco-line py-4 text-left font-light text-eco-fg"
               >
                 Inicio
               </ScrollLink>
@@ -300,7 +305,7 @@ const Navbar = () => {
                 type="button"
                 onClick={() => setIsMobileProductsOpen((prev) => !prev)}
                 aria-expanded={isMobileProductsOpen}
-                className="flex w-full items-center justify-between py-3 text-left text-lg text-white"
+                className="eco-h3 flex w-full items-center justify-between border-b border-eco-line py-4 text-left font-light text-eco-fg"
               >
                 Productos
                 <ChevronDown
@@ -311,7 +316,7 @@ const Navbar = () => {
               </button>
 
               {isMobileProductsOpen && (
-                <div className="mb-2 ml-1 space-y-1 border-l border-white/10 pl-4">
+                <div className="space-y-1 border-b border-eco-line py-2 pl-4">
                   {PRODUCTOS.map((producto) => (
                     <Link
                       key={producto.to}
@@ -319,10 +324,10 @@ const Navbar = () => {
                       onClick={closeAll}
                       className="block py-2.5"
                     >
-                      <span className="block font-titleAlt text-lg italic text-champagne">
+                      <span className="eco-meta block text-eco-gold">
                         {producto.titulo}
                       </span>
-                      <span className="block text-xs text-white/45">
+                      <span className="mt-1 block text-xs text-eco-muted">
                         {producto.descripcion}
                       </span>
                     </Link>
@@ -333,7 +338,7 @@ const Navbar = () => {
               <a
                 href={NOVEDADES}
                 onClick={closeAll}
-                className="block py-3 text-lg text-white"
+                className="eco-h3 block border-b border-eco-line py-4 text-left font-light text-eco-fg"
               >
                 Novedades
               </a>
@@ -341,7 +346,7 @@ const Navbar = () => {
               <a
                 href={ECOSISTEMA}
                 onClick={closeAll}
-                className="block py-3 text-lg text-white"
+                className="eco-h3 block border-b border-eco-line py-4 text-left font-light text-eco-fg"
               >
                 Ecosistema
               </a>
@@ -354,24 +359,26 @@ const Navbar = () => {
                   duration={500}
                   offset={-70}
                   onClick={closeAll}
-                  className="block cursor-pointer py-3 text-lg text-white"
+                  className="eco-h3 block cursor-pointer border-b border-eco-line py-4 text-left font-light text-eco-fg"
                 >
                   {seccion.label}
                 </ScrollLink>
               ))}
             </nav>
 
-            <div className="border-t border-white/10 px-5 py-5">
-              <a
+            <div className="border-t border-eco-line px-5 py-5">
+              <EcoCta
                 href={whatsappLink(advisorMessage())}
                 target="_blank"
                 rel="noopener noreferrer"
                 onClick={closeAll}
-                className="flex items-center justify-center gap-2 rounded-xl bg-champagne px-5 py-3 text-sm font-semibold uppercase tracking-[0.12em] text-ink"
+                variant="solid"
+                icon={FaWhatsapp}
+                arrow={false}
+                className="w-full"
               >
-                <FaWhatsapp size={16} />
                 Cotizar por WhatsApp
-              </a>
+              </EcoCta>
 
               <div className="mt-5 flex justify-center gap-6">
                 {REDES.map(({ href, icon: Icon, label }) => (
@@ -381,7 +388,7 @@ const Navbar = () => {
                     target="_blank"
                     rel="noopener noreferrer"
                     aria-label={label}
-                    className="text-white/70 transition-colors duration-300 hover:text-champagne"
+                    className="text-eco-fg/70 transition-colors duration-300 hover:text-eco-gold"
                   >
                     <Icon size={20} />
                   </a>
