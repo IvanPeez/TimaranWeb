@@ -1462,7 +1462,7 @@ export const perfumes = [
         "DE 500 A 999 GRS": 170.2334666667,
         "DE 250 A 499 GRS": 182.393,
         "DE 120 A 249 GRS": 200.0,
-        "picture": "https://www.pro-kulturu.cz/wp-content/uploads/2024/11/no-image.jpg"
+        "picture": "https://i.postimg.cc/nr1FY0Xm/LIGHT-BLUE-DOLCE-GABBANA.jpg"
     },
     {
         "id": 87,
@@ -3348,7 +3348,7 @@ export const perfumes = [
         "DE 500 A 999 GRS": 289.7570666667,
         "DE 250 A 499 GRS": 310.454,
         "DE 120 A 249 GRS": 310.454,
-        "picture": "https://www.pro-kulturu.cz/wp-content/uploads/2024/11/no-image.jpg",
+        "picture": "https://i.postimg.cc/GppXc2Fq/DYLAN-PURPLE-VERSACE.png",
         "family": "Cítrico Floral Almizclado"
     },
     {
@@ -7346,7 +7346,7 @@ export const perfumes = [
         "DE 500 A 999 GRS": 199.5392,
         "DE 250 A 499 GRS": 213.792,
         "DE 120 A 249 GRS": 213.792,
-        "picture": "https://i.postimg.cc/T3vnbdxQ/INVICTUS-PLATINIUM-1.png",
+        "picture": "https://i.postimg.cc/QMMfXtQf/INVICTUS-PLATINUM.png",
         "family": "Amaderado Aromático"
     },
     {
@@ -15196,6 +15196,57 @@ export const perfumes = [
         "DE 120 A 249 GRS": 200,
         "picture": "https://i.postimg.cc/G3ym3P2R/COFFE.jpg",
         "family": "Oriental Vainilla"
+    },
+    {
+        "id": 895,
+        "date": "2026-12-9",
+        "brand": "VALENTINO",
+        "name": "ESC. INSP. EN VALENTINO DONNA BORN IN ROMA PURPLE MELANCHOLIA",
+        "category": "Diseñador",
+        "newName": "NOSTALGIC VALERIA",
+        "gender": "Mujer",
+        "10 KG EN ADELANTE": 121,
+        "5 KG A 9,99 KG": 129,
+        "1 KG A 4,99 KG": 137,
+        "DE 500 A 999 GRS": 146,
+        "DE 250 A 499 GRS": 156,
+        "DE 120 A 249 GRS": 200,
+        "picture": "https://i.postimg.cc/k55Tn4NP/DONNA-BIR-MELANCHOLIA.png",
+        "family": "Floral Frutal"
+    },
+    {
+        "id": 896,
+        "date": "2026-12-9",
+        "brand": "ARMAF",
+        "name": "ESC. INSP. EN ARMAF CLUB DE NUIT MALEKA",
+        "category": "Nicho",
+        "newName": "PURPLE EVENING",
+        "gender": "Mujer",
+        "10 KG EN ADELANTE": 121,
+        "5 KG A 9,99 KG": 129,
+        "1 KG A 4,99 KG": 137,
+        "DE 500 A 999 GRS": 146,
+        "DE 250 A 499 GRS": 156,
+        "DE 120 A 249 GRS": 200,
+        "picture": "https://i.postimg.cc/g00gYJVM/MALEKA.png",
+        "family": "Floral Frutal"
+    },
+    {
+        "id": 897,
+        "date": "2026-12-9",
+        "brand": "LATTAFA",
+        "name": "ESC. INSP. EN LATTAFA PRIDE PISA",
+        "category": "Nicho",
+        "newName": "PISANO",
+        "gender": "Hombre",
+        "10 KG EN ADELANTE": 121,
+        "5 KG A 9,99 KG": 129,
+        "1 KG A 4,99 KG": 137,
+        "DE 500 A 999 GRS": 146,
+        "DE 250 A 499 GRS": 156,
+        "DE 120 A 249 GRS": 200,
+        "picture": "https://i.postimg.cc/rppf8m1g/PISA-LATTAFA.png",
+        "family": "Aromática Frutal"
     },
     // {
     //     "id": 805,
