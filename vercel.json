@@ -6,6 +6,11 @@
       "permanent": false
     },
     {
+      "source": "/novedades/coleccion-anterior",
+      "destination": "/novedades/coleccion-anterior/",
+      "permanent": false
+    },
+    {
       "source": "/ecosistema",
       "destination": "/ecosistema/",
       "permanent": false
