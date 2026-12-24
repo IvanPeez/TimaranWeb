@@ -1598,7 +1598,7 @@ export const perfumes = [
         "DE 500 A 999 GRS": 223.1329333333,
         "DE 250 A 499 GRS": 239.071,
         "DE 120 A 249 GRS": 239.071,
-        "picture": "https://www.pro-kulturu.cz/wp-content/uploads/2024/11/no-image.jpg"
+        "picture": "https://i.postimg.cc/qqL3L3nY/ADUA-DE-SOL-ESCADA.png"
     },
     {
         "id": 95,
@@ -1666,7 +1666,7 @@ export const perfumes = [
         "DE 500 A 999 GRS": 170.2334666667,
         "DE 250 A 499 GRS": 182.393,
         "DE 120 A 249 GRS": 200.0,
-        "picture": "https://www.pro-kulturu.cz/wp-content/uploads/2024/11/no-image.jpg"
+        "picture": "https://i.postimg.cc/Kc7rjX6p/MIAMI-BLOSSOM.png"
     },
     {
         "id": 99,
@@ -1683,7 +1683,7 @@ export const perfumes = [
         "DE 500 A 999 GRS": 170.2334666667,
         "DE 250 A 499 GRS": 182.393,
         "DE 120 A 249 GRS": 200.0,
-        "picture": "https://www.pro-kulturu.cz/wp-content/uploads/2024/11/no-image.jpg"
+        "picture": "https://i.postimg.cc/dQmrvzXx/MOON-SPARKLE.png"
     },
     {
         "id": 100,
@@ -1785,7 +1785,7 @@ export const perfumes = [
         "DE 500 A 999 GRS": 221.9112,
         "DE 250 A 499 GRS": 237.762,
         "DE 120 A 249 GRS": 237.762,
-        "picture": "https://www.pro-kulturu.cz/wp-content/uploads/2024/11/no-image.jpg"
+        "picture": "https://i.postimg.cc/dtqRTHFR/TOUCH.png"
     },
     {
         "id": 106,
@@ -1802,7 +1802,7 @@ export const perfumes = [
         "DE 500 A 999 GRS": 179.1346666667,
         "DE 250 A 499 GRS": 191.93,
         "DE 120 A 249 GRS": 200.0,
-        "picture": "https://www.pro-kulturu.cz/wp-content/uploads/2024/11/no-image.jpg"
+        "picture": "https://i.postimg.cc/CMHkYWt7/ANGEL-Y-DEMONIO.png"
     },
     {
         "id": 107,
@@ -1859,7 +1859,7 @@ export const perfumes = [
         "id": 110,
         "date": "2025-01-01",
         "brand": "GUCCI",
-        "name": "ESC. INSP. EN GUCCI RUSH Mujer",
+        "name": "ESC. INSP. EN GUCCI RUSH",
         "category": "Diseñador",
         "newName": "RAISA ",
         "gender": "Mujer",
@@ -1870,7 +1870,7 @@ export const perfumes = [
         "DE 500 A 999 GRS": 213.9778666667,
         "DE 250 A 499 GRS": 229.262,
         "DE 120 A 249 GRS": 229.262,
-        "picture": "https://www.pro-kulturu.cz/wp-content/uploads/2024/11/no-image.jpg"
+        "picture": "https://i.postimg.cc/FzZLZL3z/GUCCI-RUSH.png"
     },
     {
         "id": 111,
@@ -1921,7 +1921,7 @@ export const perfumes = [
         "DE 500 A 999 GRS": 171.4234666667,
         "DE 250 A 499 GRS": 183.668,
         "DE 120 A 249 GRS": 200.0,
-        "picture": "https://www.pro-kulturu.cz/wp-content/uploads/2024/11/no-image.jpg"
+        "picture": "https://i.postimg.cc/59qL1ZG5/HALLOWEN.png"
     },
     {
         "id": 114,
@@ -1955,7 +1955,7 @@ export const perfumes = [
         "DE 500 A 999 GRS": 245.6318666667,
         "DE 250 A 499 GRS": 263.177,
         "DE 120 A 249 GRS": 263.177,
-        "picture": "https://www.pro-kulturu.cz/wp-content/uploads/2024/11/no-image.jpg"
+        "picture": "https://i.postimg.cc/qBXy09Sr/THE-SCENT-DAMA.png"
     },
     {
         "id": 116,
