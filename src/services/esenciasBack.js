@@ -1785,7 +1785,7 @@ export const perfumes = [
         "DE 500 A 999 GRS": 221.9112,
         "DE 250 A 499 GRS": 237.762,
         "DE 120 A 249 GRS": 237.762,
-        "picture": "https://i.postimg.cc/dtqRTHFR/TOUCH.png"
+        "picture": "https://i.postimg.cc/8c9Vxyh6/TOUCH.png"
     },
     {
         "id": 106,
