@@ -509,6 +509,11 @@ import image506 from "../../resources/optimized/esencia-60e4be0adca54012.webp";
 import image507 from "../../resources/optimized/esencia-eb4f72e142aad953.webp";
 import image508 from "../../resources/optimized/esencia-d25bfce68073e0df.webp";
 import image509 from "../../resources/optimized/esencia-21639996dea09037.webp";
+import image510 from "../../resources/optimized/esencia-fedd99f8ea5e91cd.webp";
+import image511 from "../../resources/optimized/esencia-5cc30d4baa7b7936.webp";
+import image512 from "../../resources/optimized/esencia-d6afad4ad66afa60.webp";
+import image513 from "../../resources/optimized/esencia-0b99a49dbc6211e3.webp";
+import image514 from "../../resources/optimized/esencia-8ebea657c5969f67.webp";
 
 export const catalogImages = {
   "https://i.postimg.cc/sgnrH2Fz/ANIMALE_FOR_HER.png": image0,
@@ -1021,4 +1026,9 @@ export const catalogImages = {
   "https://i.postimg.cc/mrJF5yVQ/AZZARO-THE-MOST-WANTED.png": image507,
   "https://i.postimg.cc/Y9FmKLyf/COCO-EAU-DE-PARFUM.png": image508,
   "https://i.postimg.cc/0NKDyY38/KHAMRAH-WAHA-LATTAFA.png": image509,
+  "resources/img/esencias/212-men-parfum.jpg": image510,
+  "resources/img/esencias/supremacy-collectors-edition.jpg": image511,
+  "resources/img/esencias/cloud-aurora.jpg": image512,
+  "resources/img/esencias/king-soleil.jpg": image513,
+  "resources/img/esencias/one-million-black.jpg": image514,
 };
