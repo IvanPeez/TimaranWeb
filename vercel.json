@@ -18,6 +18,14 @@
   ],
   "rewrites": [
     {
+      "source": "/360",
+      "destination": "https://timaran-360.vercel.app/360/"
+    },
+    {
+      "source": "/360/(.*)",
+      "destination": "https://timaran-360.vercel.app/360/$1"
+    },
+    {
       "source": "/(.*)",
       "destination": "/index.html"
     }
@@ -51,7 +59,7 @@
       ]
     },
     {
-      "source": "/((?!assets/|novedades/_astro/|ecosistema/_astro/).*)",
+      "source": "/((?!360/|assets/|novedades/_astro/|ecosistema/_astro/).*)",
       "headers": [
         {
           "key": "Cache-Control",
